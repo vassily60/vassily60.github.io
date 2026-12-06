@@ -4,6 +4,8 @@
   <url>
     <loc>http://localhost:1313/projects/pixel_readout/</loc>
   </url><url>
+    <loc>http://localhost:1313/projects/8bitbarrelshifter/</loc>
+  </url><url>
     <loc>http://localhost:1313/projects/8bitadder/</loc>
   </url><url>
     <loc>http://localhost:1313/projects/fsmprocessor/</loc>
