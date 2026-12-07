@@ -97,7 +97,7 @@
 
   window.addEventListener("DOMContentLoaded", () => {
     const revealItems = document.querySelectorAll(
-      ".home-hero, .home-section, .project-card, .post-entry, .project-entry, .experience-media, .experience-card, .post-single, .page-header",
+      ".home-hero, .home-section, .project-card, .post-entry, .project-entry, .experience-media, .experience-card, .page-header",
     );
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -234,6 +234,19 @@
       
       <div class="project-card-title">Design and Characterization of a Pixel Readout Chip</div>
       <div class="project-card-desc">A pixel readout chip mixing both rolling and global shutter.</div>
+    </a>
+       
+    <a class="project-card" href="http://localhost:1313/projects/8x8sram/">
+      
+      <img
+        class="project-card-image"
+        src="/images/sram/array-layout.png"
+        alt="8x8 SRAM project cover"
+        loading="lazy"
+      />
+      
+      <div class="project-card-title">8x8 SRAM</div>
+      <div class="project-card-desc">A transistor-level 8x8 static RAM with a 3-to-8 decoder, precharge circuitry, differential sensing, and read/write drivers.</div>
     </a>
        
     <a class="project-card" href="http://localhost:1313/projects/8bitbarrelshifter/">

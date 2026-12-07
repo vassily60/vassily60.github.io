@@ -22,21 +22,23 @@ Feel free to reach out if you have any questions: vtl2110[at]columbia[dot]edu.
 - Richard and Janet Hunter Scholar, Columbia University, 2025 & 2026 (outstanding academic achievement)
 - Dean’s List, Columbia University, Fall 2025, Spring 2026
 - William Roha Mathematics Award, Earlham College, 2025 (outstanding work in mathematics)
+- Departmental Honors in Data Science, Earlham College, 2025
 - Cobalt Golf All-America Scholars, 2023/2024 & 2024/2025
 
 ## Activities
 
 - VP of Sustainability Hall Council, Columbia University, 2026
 - Board Member, French Society, Columbia University, 2026
-- Teaching Assistant, Calculus II, Earlham College, 2023/2024
+- Resident Advisor, Earlham College, Spring 2025
+- Data Analyst for the Environmental Science Department, Earlham College, 2024/2025
 - Tutor, Calculus III and Linear Algebra, Earlham College, 2024/2025
+- Teaching Assistant, Calculus II, Earlham College, 2023/2024
 
 ## Courses
 
 ### Fall 2026
 
 - Digital VLSI Circuits (ELEN4321) - Prof. Kenneth Shepard
-- Advanced Solid State Device (ELEN4106) - Prof. Savannah Eisner
 - Analog Electronic (ELEN4312) - Prof. Subhajit Ray
 - Fundamentals of Photonics (ELEN4411) - Prof. Michal Lipson
 - Advanced Logic Design (ELEN4823) - Prof. Mingoo Seok
