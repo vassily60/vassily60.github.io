@@ -25,7 +25,7 @@ canonifyURLs = false
 
   [params.homeInfoParams]
     Title = "Welcome to my blog ! "
-    Content = "I am Vassily, a student at Columbia University, and I use this blog to share a little bit about my passions. From coding and building robots to reviewing the books I read, you will learn a bit more about me here. Enjoy exploring !"
+    Content = "I am Vassily, a student at Columbia University, and I use this blog to share a little bit about my passions. I hope to pursue a PhD in electrical engineering, with a particular interest in circuit design. This website showcases my previous work, while also offering a more personal glimpse into who I am."
 
   [[params.socialIcons]]
     name = "github"
