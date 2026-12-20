@@ -2,6 +2,7 @@
 title: "PLA Instruction Decoder"
 description: "A pseudo-NMOS PLA instruction decoder, along with the latch, 3-to-1 multiplexer and bus driver needed to complete an 8-bit microcontroller core."
 weight: 12
+group: "digital-vlsi"
 cover:
   image: "/images/microcontroller/pla-layout.png"
 ---

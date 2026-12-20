@@ -2,6 +2,7 @@
 title: "8-bit Ripple-Carry Adder"
 description: "A transistor-level 8-bit signed ripple-carry adder with addition, subtraction, and overflow detection."
 weight: 20
+group: "digital-vlsi"
 cover:
   image: "/images/adder/8bitadderlayout.png"
 ---

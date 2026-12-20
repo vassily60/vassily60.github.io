@@ -2,6 +2,7 @@
 title: "8-bit Barrel Shifter"
 description: "A transistor-level 8-bit logical left barrel shifter with shifts from 0 to 7 bits."
 weight: 20
+group: "digital-vlsi"
 cover:
   image: "/images/barrel-shifter/barrel-shifter-layout.png"
 ---

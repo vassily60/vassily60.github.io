@@ -6,14 +6,10 @@
         <h1>{{ .Title | markdownify }}</h1>
       </header>
       <div class="entry-content">{{ .Content | markdownify }}</div>
-      <div class="home-hero-contact" aria-label="Contact links">
-        <a href="mailto:vtl2110t@columbia.edu">Email</a>
-        <a
-          href="https://www.linkedin.com/in/vassilylombard/"
-          target="_blank"
-          rel="noopener noreferrer"
-          >LinkedIn</a
-        >
+      <div class="home-hero-contact" aria-label="Quick links">
+        <a href="#projects">See my projects</a>
+        <a href="{{ "experience/" | relURL }}">Experience</a>
+        <a href="#contact">Get in touch</a>
       </div>
     </div>
     <div class="home-hero-image">

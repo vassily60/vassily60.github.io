@@ -1,0 +1,42 @@
+{{- /* /projects/: every project, grouped by the `group` front matter param (see data/project_groups.yaml).
+       Plain anchors for the jump bar, no JavaScript needed. */ -}}
+{{- $projects := where .RegularPages "Params.hiddenInHomeList" "!=" true -}}
+{{- $projects = sort $projects "Weight" "asc" -}}
+{{- $groups := site.Data.project_groups -}}
+{{- $known := slice -}}
+{{- range $groups }}{{ $known = $known | append .id }}{{ end -}}
+{{- $other := where $projects "Params.group" "not in" $known -}}
+
+<nav class="project-filter" aria-label="Jump to a project group">
+  {{- range $groups }}
+  {{- $n := len (where $projects "Params.group" .id) }}
+  {{- if $n }}
+  <a class="project-filter-chip project-tag-{{ .id }}" href="#{{ .id }}">{{ .short }} <span class="project-filter-count">{{ $n }}</span></a>
+  {{- end }}
+  {{- end }}
+  {{- if $other }}<a class="project-filter-chip" href="#other">Other <span class="project-filter-count">{{ len $other }}</span></a>{{ end }}
+</nav>
+
+{{- range $groups }}
+{{- $inGroup := where $projects "Params.group" .id }}
+{{- if $inGroup }}
+<section class="project-group" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
+  <header class="project-group-header">
+    <h2 id="{{ .id }}-title">{{ .title }}</h2>
+    <p>{{ .blurb }}</p>
+  </header>
+  <div class="projects-list-grid">
+    {{- range $inGroup }}{{ partial "projects/card.html" (dict "page" . "showGroup" false) }}{{ end }}
+  </div>
+</section>
+{{- end }}
+{{- end }}
+
+{{- with $other }}
+<section class="project-group" id="other" aria-labelledby="other-title">
+  <header class="project-group-header"><h2 id="other-title">Other projects</h2></header>
+  <div class="projects-list-grid">
+    {{- range . }}{{ partial "projects/card.html" (dict "page" . "showGroup" false) }}{{ end }}
+  </div>
+</section>
+{{- end }}

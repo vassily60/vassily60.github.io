@@ -2,6 +2,7 @@
 title: "A Simple Processor in Verilog"
 description: "A small Verilog processor that loads, moves, adds, and subtracts 8 bit values."
 weight: 20
+group: "digital-vlsi"
 cover:
   image: "/images/processorimage.jpg"
 ---

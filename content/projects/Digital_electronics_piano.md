@@ -2,6 +2,7 @@
 title: "FPGA Digital Piano"
 description: "Designing a VHDL digital piano with note selection, clock division, and seven-segment display output."
 weight: 30
+group: "digital-vlsi"
 cover:
   image: "/images/fpga.jpg"
 ---

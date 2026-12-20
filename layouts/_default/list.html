@@ -1,4 +1,4 @@
-﻿{{ define "main" }} {{ if and site.Params.profileMode.enabled .IsHome }} {{
+{{ define "main" }} {{ if and site.Params.profileMode.enabled .IsHome }} {{
 partial "index_profile.html" . }} {{ else }} {{ if and (not .IsHome) .Title }}
 <header class="page-header">
   {{ partial "breadcrumbs.html" . }}
@@ -32,51 +32,8 @@ partial "index_profile.html" . }} {{ else }} {{ if and (not .IsHome) .Title }}
   {{ if not (.Param "disableAnchoredHeadings") }} {{ partial
   "anchored_headings.html" .Content -}} {{ else }} {{ .Content }} {{ end }}
 </div>
-{{ end }} {{ $pages := union .RegularPages .Sections }} {{ if .IsHome }} {{
-$pages = where site.RegularPages "Type" "in" site.Params.mainSections }} {{
-$pages = where $pages "Params.hiddenInHomeList" "!=" "true" }} {{ end }} {{
-$paginator := .Paginate $pages }} {{ if and .IsHome site.Params.homeInfoParams
-(eq $paginator.PageNumber 1) }} {{ partial "home_info.html" . }} {{ end }} {{ if
-and .IsHome (eq $paginator.PageNumber 1) }}
-<section id="projects" class="home-section home-projects">
-  <header class="section-header">
-    <h2>Projects</h2>
-    <p>Click any window to open a project overview !</p>
-  </header>
-  <div class="home-card-grid">
-    {{ $projects := where (where site.RegularPages "Type" "projects")
-    "Params.hiddenInHomeList" "!=" true }} {{ $projects = sort $projects
-    "Weight" "asc" }} {{ range $projects }} {{ if ne .File.BaseFileName "_index"
-    }} {{ $project := . }}
-    <a class="project-card" href="{{ .Permalink }}">
-      {{ with .Params.cover.image }}
-      <img
-        class="project-card-image"
-        src="{{ . | relURL }}"
-        alt="{{ $project.Title }} project cover"
-        loading="lazy"
-      />
-      {{ end }}
-      <div class="project-card-title">{{ .Title }}</div>
-      <div class="project-card-desc">{{ .Description }}</div>
-    </a>
-    {{ end }} {{ end }}
-  </div>
-</section>
-
-<section class="home-section home-recent-posts">
-  <header class="section-header">
-    <h2>Recent posts</h2>
-    <p>What I have enjoyed learning about recently</p>
-  </header>
-</section>
-{{ end }} {{ $term := .Data.Term }} {{ if eq .Section "projects" }}
-<div class="projects-list-grid">
-  {{ end }} {{ range $index, $page := $paginator.Pages }} {{ $class :=
-  "post-entry" }} {{ $user_preferred := or site.Params.disableSpecial1stPost
-  site.Params.homeInfoParams }} {{ if and $.IsHome (eq $paginator.PageNumber 1)
-  (eq $index 0) (not $user_preferred) }} {{ $class = "first-entry" }} {{ else if
-  $term }} {{ $class = "post-entry tag-entry" }} {{ end }} {{ if eq .Type
+{{ end }} {{ if .IsHome }} {{ partial "home/page.html" . }} {{ else if and (eq .Section "projects") (eq .Kind "section") }} {{ partial "projects/grouped.html" . }} {{ else }} {{ $pages := union .RegularPages .Sections }} {{ $paginator := .Paginate $pages }} {{ $term := .Data.Term }} {{ range $index, $page := $paginator.Pages }} {{ $class :=
+  "post-entry" }} {{ if $term }} {{ $class = "post-entry tag-entry" }} {{ end }} {{ if eq .Type
   "projects" }}{{ $class = printf "%s project-entry" $class }}{{ end }}
 
   <article class="{{ $class }}">
@@ -116,26 +73,7 @@ and .IsHome (eq $paginator.PageNumber 1) }}
       href="{{ .Permalink }}"
     ></a>
   </article>
-  {{ end }} {{ if eq $.Section "projects" }}
-</div>
-{{ end }} {{ if and .IsHome (eq $paginator.PageNumber 1) }}
-<section id="readings" class="home-section home-readings">
-  <header class="section-header">
-    <h2>Readings</h2>
-    <p>Great books</p>
-  </header>
-  <div class="home-card-grid">
-    {{ $readings := where (where site.RegularPages "Type" "readings")
-    "Params.hiddenInHomeList" "!=" true }} {{ range $readings }} {{ if ne
-    .File.BaseFileName "_index" }}
-    <a class="project-card" href="{{ .Permalink }}">
-      <div class="project-card-title">{{ .Title }}</div>
-      <div class="project-card-desc">{{ .Description }}</div>
-    </a>
-    {{ end }} {{ end }}
-  </div>
-</section>
-{{ end }} {{ if gt $paginator.TotalPages 1 }}
+  {{ end }} {{ if gt $paginator.TotalPages 1 }}
 <footer class="page-footer">
   <nav class="pagination">
     {{ if $paginator.HasPrev }}
@@ -151,4 +89,4 @@ and .IsHome (eq $paginator.PageNumber 1) }}
     {{ end }}
   </nav>
 </footer>
-{{ end }} {{ end }} {{ end }}
+{{ end }} {{ end }} {{ end }} {{ end }}

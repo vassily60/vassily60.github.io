@@ -1,0 +1,15 @@
+# Groups used by the /projects/ page and the homepage project cards.
+# A project joins a group with `group: <id>` in its front matter.
+# Order here is the order the groups appear on the page.
+- id: digital-vlsi
+  title: Digital and VLSI
+  short: Digital & VLSI
+  blurb: Logic built transistor by transistor, plus processors described in Verilog and VHDL.
+- id: analog-mixed-signal
+  title: Analog and mixed-signal integrated circuits
+  short: Analog & mixed-signal
+  blurb: Amplifiers, references and pixel readout, where every microvolt counts.
+- id: robotics-vision
+  title: Robotics and computer vision
+  short: Robotics & vision
+  blurb: Robots and cameras that have to make sense of the world around them.

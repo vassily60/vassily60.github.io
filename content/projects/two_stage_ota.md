@@ -2,6 +2,8 @@
 title: "Two-Stage OTA: An Oscilloscope Driver Amplifier"
 description: "A low-power two-stage CMOS OTA in feedback, designed to buffer on-chip signals so they can be measured with an oscilloscope."
 weight: 11
+featured: true
+group: "analog-mixed-signal"
 cover:
   image: "/images/ota/ota-schematic.png"
 ---

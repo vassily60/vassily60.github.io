@@ -2,6 +2,8 @@
 title: "8-bit Microcontroller Core"
 description: "Putting it all together: a complete 8-bit accumulator-based microcontroller core designed, laid out and verified at the transistor level in 65 nm."
 weight: 10
+featured: true
+group: "digital-vlsi"
 cover:
   image: "/images/microcontroller/core-layout.png"
 ---

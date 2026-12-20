@@ -6,6 +6,10 @@ url: "/about/"
 summary: "A bit about who I am."
 ---
 
+<div class="about-page">
+
+<section class="about-section about-intro">
+
 Hi, I'm Vassily, a rising senior at Columbia University studying Computer Engineering.
 
 <figure class="about-inline-image">
@@ -17,6 +21,10 @@ This past summer I worked at STMicroelectronics on pixel design and characteriza
 My research interests range from VLSI low-power design to sensor and mixed-signal circuit design. I have always loved playing with robots, sensors, and all kinds of connected objects, but what fascinates me is the chips inside!
 Feel free to reach out if you have any questions: vtl2110[at]columbia[dot]edu.
 
+</section>
+
+<section class="about-section about-awards">
+
 ## Awards and Recognitions
 
 - Richard and Janet Hunter Scholar, Columbia University, 2025 & 2026 (outstanding academic achievement)
@@ -24,6 +32,10 @@ Feel free to reach out if you have any questions: vtl2110[at]columbia[dot]edu.
 - William Roha Mathematics Award, Earlham College, 2025 (outstanding work in mathematics)
 - Departmental Honors in Data Science, Earlham College, 2025
 - Cobalt Golf All-America Scholars, 2023/2024 & 2024/2025
+
+</section>
+
+<section class="about-section about-activities">
 
 ## Activities
 
@@ -34,7 +46,15 @@ Feel free to reach out if you have any questions: vtl2110[at]columbia[dot]edu.
 - Tutor, Calculus III and Linear Algebra, Earlham College, 2024/2025
 - Teaching Assistant, Calculus II, Earlham College, 2023/2024
 
+</section>
+
+<section class="about-section about-courses">
+
 ## Courses
+
+<div class="about-semesters">
+
+<div class="about-semester">
 
 ### Fall 2026
 
@@ -44,6 +64,10 @@ Feel free to reach out if you have any questions: vtl2110[at]columbia[dot]edu.
 - Advanced Logic Design (ELEN4823) - Prof. Mingoo Seok
 - Computer Science Theory (COMS3261) - Prof. Tal Malkin
 
+</div>
+
+<div class="about-semester">
+
 ### Spring 2026
 
 - Intro to Communication Systems (ELEN3701) - Prof. Irving Kalet
@@ -52,6 +76,10 @@ Feel free to reach out if you have any questions: vtl2110[at]columbia[dot]edu.
 - Digital Image Processing (ELEN4830) - Prof. Christin Hendon
 - Electronics Circuits Lab
 - Digital System Lab
+
+</div>
+
+<div class="about-semester">
 
 ### Fall 2025
 
@@ -63,7 +91,19 @@ Feel free to reach out if you have any questions: vtl2110[at]columbia[dot]edu.
 - Signal & System Lab
 - Circuit Analysis Lab
 
+</div>
+
+</div>
+
+</section>
+
+<section class="about-section about-links">
+
 ## Useful links
 
 ▶️ [LinkedIn](https://www.linkedin.com/in/vassilylombard/) 🐙 [GitHub](https://github.com/vassily60)
 📄 [Resume](/papers/Vassily_Lombard_Resume_1911.pdf) 🏫 [Columbia University](https://www.columbia.edu/)
+
+</section>
+
+</div>

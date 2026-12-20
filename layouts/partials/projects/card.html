@@ -1,0 +1,13 @@
+{{- /* A project card. Context: dict "page" <project page> "showGroup" <bool> */ -}}
+{{- $p := .page -}}
+{{- $group := index (where site.Data.project_groups "id" ($p.Params.group | default "")) 0 -}}
+<a class="project-card" href="{{ $p.RelPermalink }}">
+  {{- with $p.Params.cover.image }}
+  <img class="project-card-image" src="{{ . | relURL }}" alt="{{ $p.Title }} project cover" loading="lazy" />
+  {{- end }}
+  {{- if and .showGroup $group }}
+  <span class="project-card-tag project-tag-{{ $group.id }}">{{ $group.short }}</span>
+  {{- end }}
+  <div class="project-card-title">{{ $p.Title }}</div>
+  <div class="project-card-desc">{{ $p.Description }}</div>
+</a>

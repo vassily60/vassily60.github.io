@@ -25,7 +25,7 @@
 
   window.addEventListener("DOMContentLoaded", () => {
     const revealItems = document.querySelectorAll(
-      ".home-hero, .home-section, .project-card, .post-entry, .project-entry, .experience-media, .experience-card, .page-header",
+      ".home-hero, .home-section, .project-card, .post-entry, .project-entry, .experience-media, .experience-card, .page-header, .reveal-item, .about-section, .about-section li, .about-semester",
     );
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -42,11 +42,16 @@
       { threshold: 0.08, rootMargin: "-4% 0px -8%" },
     );
 
-    revealItems.forEach((item, index) => {
+    revealItems.forEach((item) => {
       item.classList.add("scroll-reveal");
+      // Stagger siblings so lists and grids appear one item after another.
+      const siblings = item.parentElement
+        ? Array.from(item.parentElement.children)
+        : [item];
+      const position = Math.max(siblings.indexOf(item), 0);
       item.style.setProperty(
         "--reveal-delay",
-        `${Math.min(index * 50, 250)}ms`,
+        `${Math.min(position * 90, 450)}ms`,
       );
       observer.observe(item);
     });

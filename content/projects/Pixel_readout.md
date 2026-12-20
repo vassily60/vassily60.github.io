@@ -2,6 +2,8 @@
 title: "Design and Characterization of a Pixel Readout Chip"
 description: "A pixel readout chip mixing both rolling and global shutter."
 weight: 10
+featured: true
+group: "analog-mixed-signal"
 cover:
   image: "/images/photopixel.jpg"
 ---

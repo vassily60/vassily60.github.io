@@ -2,6 +2,8 @@
 title: "Sign Language Controlled Robot"
 description: "What if a robot could understand sign language and respond to it in real time?"
 weight: 50
+featured: true
+group: "robotics-vision"
 cover:
   image: "/images/robotsign.png"
 ---

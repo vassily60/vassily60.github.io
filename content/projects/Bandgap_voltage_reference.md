@@ -2,6 +2,7 @@
 title: "CMOS Bandgap Voltage Reference"
 description: "Designing and characterizing a temperature stable 1.2 V reference."
 weight: 20
+group: "analog-mixed-signal"
 draft: true
 build:
   list: never

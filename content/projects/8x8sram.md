@@ -2,6 +2,8 @@
 title: "8x8 SRAM"
 description: "A transistor-level 8x8 static RAM with a 3-to-8 decoder, precharge circuitry, differential sensing, and read/write drivers."
 weight: 15
+featured: true
+group: "digital-vlsi"
 cover:
   image: "/images/sram/array-layout.png"
 ---

@@ -32,52 +32,42 @@ canonifyURLs = false
     url = "https://github.com/vassily60"
 
 [menu]
-  [[menu.main]]
-    identifier = "posts"
-    name = "Posts"
-    url = "/posts/"
-    weight = 10
-
+  # Kept short on purpose: Readings is reached from the Posts page and the homepage,
+  # /search/ still works but is not in the menu, and every old URL still works.
   [[menu.main]]
     identifier = "projects"
     name = "Projects"
     url = "/projects/"
+    weight = 10
+
+  [[menu.main]]
+    identifier = "experience"
+    name = "Experience"
+    url = "/experience/"
     weight = 20
+
+  [[menu.main]]
+    identifier = "papers"
+    name = "Reports"
+    url = "/papers/"
+    weight = 30
 
   [[menu.main]]
     identifier = "skills"
     name = "Skills"
     url = "/skills/"
-    weight = 25
-
-  [[menu.main]]
-    identifier = "papers"
-    name = "Reports/Design Projects"
-    url = "/papers/"
-    weight = 30
-
-  [[menu.main]]
-    identifier = "readings"
-    name = "Readings"
-    url = "/readings/"
     weight = 40
+
+  [[menu.main]]
+    identifier = "posts"
+    name = "Posts"
+    url = "/posts/"
+    weight = 50
 
   [[menu.main]]
     identifier = "about"
     name = "About"
     url = "/about/"
-    weight = 50
-
-  [[menu.main]]
-    identifier = "experience"
-    name = "Experiences"
-    url = "/experience/"
-    weight = 55
-
-  [[menu.main]]
-    identifier = "search"
-    name = "Search"
-    url = "/search/"
     weight = 60
 
 [outputs]

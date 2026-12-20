@@ -1,0 +1,101 @@
+{{- /* Homepage: intro, featured projects (main visual), recent writing, short experience summary, contact.
+       Everything here is a teaser that links to its full page. */ -}}
+{{- partial "home_info.html" . -}}
+
+{{- /* Featured projects: `featured: true` in front matter, falling back to the first six by weight. */ -}}
+{{- $all := sort (where (where site.RegularPages "Type" "projects") "Params.hiddenInHomeList" "!=" true) "Weight" "asc" -}}
+{{- $featured := where $all "Params.featured" true -}}
+{{- if not $featured }}{{ $featured = first 6 $all }}{{ end -}}
+<section id="projects" class="home-section home-projects">
+  <header class="section-header section-header-row">
+    <div>
+      <h2>Featured projects</h2>
+      <p>A few favourites. Click any window to open the project.</p>
+    </div>
+    <a class="section-more" href="{{ "projects/" | relURL }}">All {{ len $all }} projects &rarr;</a>
+  </header>
+  <div class="home-card-grid">
+    {{- range $featured }}{{ partial "projects/card.html" (dict "page" . "showGroup" true) }}{{ end }}
+  </div>
+  <nav class="home-project-groups" aria-label="Browse projects by group">
+    <span>Browse by area:</span>
+    {{- range site.Data.project_groups }}
+    <a href="{{ "projects/" | relURL }}#{{ .id }}">{{ .short }}</a>
+    {{- end }}
+  </nav>
+</section>
+
+<div class="home-split">
+  <section id="writing" class="home-section home-panel home-writing">
+    <header class="home-panel-header">
+      <span class="home-panel-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </span>
+      <div>
+        <h2>Recent writing</h2>
+        <p>What I have enjoyed learning about recently.</p>
+      </div>
+    </header>
+    {{- $posts := where (where site.RegularPages "Type" "in" site.Params.mainSections) "Params.hiddenInHomeList" "!=" true }}
+    <div class="writing-list">
+      {{- range first 3 $posts }}
+      <a class="writing-card reveal-item" href="{{ .RelPermalink }}">
+        <span class="writing-date" aria-hidden="true">
+          <strong>{{ .Date.Format "02" }}</strong>
+          <span>{{ .Date.Format "Jan" }}</span>
+          <span>{{ .Date.Format "2006" }}</span>
+        </span>
+        <span class="writing-body">
+          <span class="writing-title">{{ .Title }}</span>
+          {{- with .Description }}<span class="writing-desc">{{ . | truncate 140 }}</span>{{ end }}
+          {{- with .Params.tags }}
+          <span class="writing-tags">{{ range first 3 . }}<span>#{{ . }}</span>{{ end }}</span>
+          {{- end }}
+        </span>
+        <span class="writing-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      {{- end }}
+    </div>
+    <p class="home-list-links">
+      <a class="section-more" href="{{ "posts/" | relURL }}">All posts &rarr;</a>
+      <a class="section-more" href="{{ "readings/" | relURL }}">Books I recommend &rarr;</a>
+    </p>
+  </section>
+
+  <section id="experience" class="home-section home-panel home-experience">
+    <header class="home-panel-header">
+      <span class="home-panel-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>
+      </span>
+      <div>
+        <h2>Experience</h2>
+        <p>Where I have been working lately.</p>
+      </div>
+    </header>
+    <ol class="mini-timeline">
+      {{- range $i, $e := site.Data.experience_highlights }}
+      <li class="mini-timeline-item reveal-item{{ if eq $i 0 }} is-current{{ end }}">
+        <span class="mini-timeline-dot" aria-hidden="true"></span>
+        <span class="mini-timeline-period">{{ .period }}</span>
+        <span class="mini-timeline-role">{{ .role }}</span>
+        <span class="mini-timeline-org">{{ .org }}</span>
+      </li>
+      {{- end }}
+    </ol>
+    <p class="home-list-links">
+      <a class="section-more" href="{{ "experience/" | relURL }}">Full timeline &rarr;</a>
+      <a class="section-more" href="{{ "papers/" | relURL }}">Reports &rarr;</a>
+    </p>
+  </section>
+</div>
+
+<section id="contact" class="home-section home-contact">
+  <h2>Get in touch</h2>
+  <p>Questions about a project, a report, or just want to chat about circuits? I am always happy to hear from you.</p>
+  <div class="home-contact-links">
+    <a href="mailto:vtl2110t@columbia.edu">Email</a>
+    <a href="https://www.linkedin.com/in/vassilylombard/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/vassily60" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="{{ "about/" | relURL }}">More about me</a>
+  </div>
+</section>
