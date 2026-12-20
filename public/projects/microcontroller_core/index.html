@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>8-bit Microcontroller Core | Vassily Lombard</title>
+<meta name="keywords" content="">
+<meta name="description" content="Putting it all together: a complete 8-bit accumulator-based microcontroller core designed, laid out and verified at the transistor level in 65 nm.">
+<meta name="author" content="Vassily Lombard">
+<link rel="canonical" href="http://localhost:1313/projects/microcontroller_core/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.5e2cd9877a9b4ea44e512b66a3bf16754b2c3d987ac3671b780df87c2de048c7.css" integrity="sha256-XizZh3qbTqROUStmo78WdUssPZh6w2cbeA34fC3gSMc=" rel="stylesheet">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/projects/microcontroller_core/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N5PRQJQF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [["\\(", "\\)"], ["$", "$"]],
+      displayMath: [["$$", "$$"]],
+      processEscapes: true,
+    },
+    svg: { fontCache: "global" },
+  };
+</script>
+<script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
+  defer
+></script>
+<script>
+  document.documentElement.classList.add("scroll-reveal-ready");
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const revealItems = document.querySelectorAll(
+      ".home-hero, .home-section, .project-card, .post-entry, .project-entry, .experience-media, .experience-card, .page-header",
+    );
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("is-visible", entry.isIntersecting);
+        });
+      },
+      { threshold: 0.08, rootMargin: "-4% 0px -8%" },
+    );
+
+    revealItems.forEach((item, index) => {
+      item.classList.add("scroll-reveal");
+      item.style.setProperty(
+        "--reveal-delay",
+        `${Math.min(index * 50, 250)}ms`,
+      );
+      observer.observe(item);
+    });
+  });
+</script>
+
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="Vassily Lombard (Alt + H)">Vassily Lombard</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="http://localhost:1313/posts/" title="Posts">
+                    <span>Posts</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/projects/" title="Projects">
+                    <span>Projects</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/skills/" title="Skills">
+                    <span>Skills</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/papers/" title="Reports/Design Projects">
+                    <span>Reports/Design Projects</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/readings/" title="Readings">
+                    <span>Readings</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/experience/" title="Experiences">
+                    <span>Experiences</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <div class="breadcrumbs"><a href="http://localhost:1313/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/projects/">Projects</a></div>
+    <h1 class="post-title entry-hint-parent">
+      8-bit Microcontroller Core
+    </h1>
+    <div class="post-description">
+      Putting it all together: a complete 8-bit accumulator-based microcontroller core designed, laid out and verified at the transistor level in 65 nm.
+    </div>
+    <div class="post-meta"><span>Vassily Lombard</span>
+
+</div>
+  </header> 
+<figure class="entry-cover">
+        <img loading="eager" src="http://localhost:1313/images/microcontroller/core-layout.png" alt="">
+        
+</figure><div class="toc">
+    <details >
+        <summary accesskey="c" title="(Alt + C)">
+            <span class="details">Table of Contents</span>
+        </summary>
+
+        <div class="inner"><ul>
+                <li>
+                    <a href="#project-overview" aria-label="Project Overview">Project Overview</a></li>
+                <li>
+                    <a href="#architecture" aria-label="Architecture">Architecture</a></li>
+                <li>
+                    <a href="#the-building-blocks" aria-label="The Building Blocks">The Building Blocks</a></li>
+                <li>
+                    <a href="#layout" aria-label="Layout">Layout</a></li>
+                <li>
+                    <a href="#running-a-program" aria-label="Running a Program">Running a Program</a></li>
+                <li>
+                    <a href="#how-fast-can-it-go" aria-label="How Fast Can It Go?">How Fast Can It Go?</a></li>
+                <li>
+                    <a href="#power-consumption" aria-label="Power Consumption">Power Consumption</a></li>
+                <li>
+                    <a href="#post-layout-simulation" aria-label="Post-Layout Simulation">Post-Layout Simulation</a></li>
+                <li>
+                    <a href="#conclusion--final-notes" aria-label="Conclusion &amp; Final Notes">Conclusion &amp; Final Notes</a>
+                </li>
+            </ul>
+        </div>
+    </details>
+</div>
+
+  <div class="post-content"><br>
+<h2 id="project-overview">Project Overview<a hidden class="anchor" aria-hidden="true" href="#project-overview">#</a></h2>
+<p>This project is the final step of a semester-long VLSI effort, and the most satisfying one: putting everything together. Over the previous projects I designed an <a href="/projects/8bitadder/">8-bit adder</a>, an <a href="/projects/8bitbarrelshifter/">8-bit barrel shifter</a>, an <a href="/projects/8x8sram/">8x8 SRAM</a> and a <a href="/projects/instruction_decoder/">PLA instruction decoder</a>, each one transistor by transistor in Cadence. Here, they all come together into a working <strong>8-bit accumulator-based microcontroller core</strong> in a 65 nm process.</p>
+<p>The core runs one 6-bit instruction per clock cycle. The first 3 bits are the opcode, giving eight instructions: <code>NOP</code>, <code>LOAD</code>, <code>STORE</code>, <code>GET</code>, <code>PUT</code>, <code>ADD</code>, <code>SUB</code> and <code>SHIFT</code>. The other 3 bits are either a memory address or a shift amount. Everything is driven by two non-overlapping clock phases, <code>phi1</code> and <code>phi2</code>, and the core talks to the outside world through an 8-bit bidirectional bus.</p>
+<br>
+<h2 id="architecture">Architecture<a hidden class="anchor" aria-hidden="true" href="#architecture">#</a></h2>
+<p>The block diagram below shows how the pieces fit together. The accumulator value goes through the shifter, then into the adder, where it is combined with an operand coming from memory. The 3-to-1 mux then picks which result (memory, adder or shifter) gets written back into the accumulator latch. Finally, the bus driver lets the accumulator value go out onto the shared bus when needed.</p>
+<p><img alt="Block diagram of the microcontroller core: memory, latches, shifter, adder, mux and bus driver around a shared bus." loading="lazy" src="/images/MicrocontrollerArchitecture.png"></p>
+<p>The two clock phases keep everything in order. During <code>phi1</code>, the input latches open, operands are read from memory and the decoder&rsquo;s control signals are latched. The data then propagates through the shifter, adder and mux. During <code>phi2</code>, the result is captured by the accumulator latch, while the SRAM bitlines are precharged for the next read.</p>
+<br>
+<h2 id="the-building-blocks">The Building Blocks<a hidden class="anchor" aria-hidden="true" href="#the-building-blocks">#</a></h2>
+<p>Each block was designed, laid out and verified on its own before integration. Here is a quick recap (each one has its own project page with more details):</p>
+<ul>
+<li><strong><a href="/projects/8bitadder/">Adder/subtractor</a>:</strong> an 8-bit ripple-carry adder. XOR gates on the B input turn it into a subtractor, and it also generates a signed overflow flag. Critical path: 370 ps.</li>
+<li><strong><a href="/projects/8bitbarrelshifter/">Barrel shifter</a>:</strong> three stages of 2-to-1 muxes that shift left by 1, 2 and 4 bits, covering every shift from 0 to 7. Critical path: 46.2 ps.</li>
+<li><strong><a href="/projects/8x8sram/">8x8 SRAM</a>:</strong> 8 bytes of memory with a 3-to-8 row decoder, precharge, write drivers and differential sense amplifiers. Internal read path: about 120 ps.</li>
+<li><strong><a href="/projects/instruction_decoder/">Instruction decoder</a>:</strong> a pseudo-NMOS PLA that turns the opcode into all the control signals, plus the latches, the 3-to-1 mux and the tristate bus driver.</li>
+</ul>
+<p>The overall schematic connects all these blocks. On top of the datapath, it includes the clock buffers for <code>phi1</code> and <code>phi2</code>, and a few AND gates that only pass the shift amount during a <code>SHIFT</code> and gate the memory write with the clock.</p>
+<p><img alt="Overall schematic of the microcontroller core." loading="lazy" src="/images/microcontroller/core-schematic.png"></p>
+<br>
+<h2 id="layout">Layout<a hidden class="anchor" aria-hidden="true" href="#layout">#</a></h2>
+<p>The final layout places each block close to the ones it talks to, so the datapath (latch → shifter → adder → mux → latch → bus driver) flows from top to bottom on the right side. The decoder sits at the top left and the SRAM at the bottom left. The labeled floorplan makes it easier to read, and the full layout is shown right after.</p>
+<p><img alt="Floorplan of the core layout with each block labeled." loading="lazy" src="/images/microcontroller/core-floorplan.png"></p>
+<p><img alt="Full physical layout of the microcontroller core." loading="lazy" src="/images/microcontroller/core-layout.png"></p>
+<br>
+<h2 id="running-a-program">Running a Program<a hidden class="anchor" aria-hidden="true" href="#running-a-program">#</a></h2>
+<p>With everything connected, it was time to run a real program. I wrote a small test that exercises the whole instruction set:</p>
+<ol>
+<li><code>LOAD 0</code> and <code>LOAD 1</code> write the values <strong>5</strong> and <strong>3</strong> from the bus into memory.</li>
+<li><code>GET 0</code> reads 5 back into the accumulator.</li>
+<li><code>ADD 1</code> computes 5 + 3 = <strong>8</strong>, then <code>SUB 1</code> computes 8 − 3 = <strong>5</strong>.</li>
+<li><code>SHIFT 2</code> shifts left by two: 5 &laquo; 2 = <strong>20</strong>.</li>
+<li><code>PUT 2</code> writes 20 to memory, and <code>STORE 2</code> reads it back out onto the bus.</li>
+</ol>
+<p>To make the waveforms readable, I combined the 8 bus bits and the 8 accumulator bits into a single decimal value each. The accumulator steps through 5 → 8 → 5 → 20 exactly as expected, and the bus carries 20 at the end.</p>
+<p><img alt="Full test program: the bus and accumulator values over 200 ns of simulation." loading="lazy" src="/images/microcontroller/full-program.png"></p>
+<p>Zooming in on the arithmetic, the accumulator updates on each <code>phi2</code> edge: 8 at 71 ns, 5 at 91 ns and 20 at 111 ns.</p>
+<p><img alt="ADD, SUB, SHIFT, PUT and STORE: the accumulator steps from 5 to 8, back to 5, then to 20." loading="lazy" src="/images/microcontroller/arithmetic-sequence.png"></p>
+<br>
+<h2 id="how-fast-can-it-go">How Fast Can It Go?<a hidden class="anchor" aria-hidden="true" href="#how-fast-can-it-go">#</a></h2>
+<p>I expected the adder to be the slowest part, but the answer is a bit more interesting. The worst case is a <code>SUB</code> with a full borrow ripple (128 − 128 = 0). It combines an SRAM read of the operand, the XOR gates inverting every input bit, and the carry rippling through all 8 bits. From the clock edge to the accumulator input, it takes <strong>683 ps</strong>, about 2.7× longer than a simple <code>ADD</code> with a full carry ripple (250 ps).</p>
+<p><img alt="Critical-path measurement for SUB: 683 ps from the clock edge to the mux output." loading="lazy" src="/images/microcontroller/critical-path-sub.png"></p>
+<p>To find the real limit, I ran a program packed with worst-case operations and kept shortening the clock period. The core still ran correctly at <strong>0.8 ns, or 1.25 GHz</strong>.</p>
+<p><img alt="Correct operation at a 0.8 ns clock period (1.25 GHz)." loading="lazy" src="/images/microcontroller/at-speed-1p25ghz.png"></p>
+<p>Past that point things fall apart. At 0.6 ns (1.67 GHz) the two clock phases start to overlap and data races through the accumulator latch. At 0.5 ns (2 GHz) the buffered clock is reduced to a triangle that barely reaches 1 V, and the SRAM read no longer finishes in time. You can see the bus values turn into rounded humps that never settle, so the core latches wrong operands. The lesson: at high speed, the <strong>memory read path and the clock slew</strong> set the limit, not the ALU.</p>
+<p><img alt="Failure at a 0.5 ns clock period (2 GHz): SRAM reads no longer complete and the results go wrong." loading="lazy" src="/images/microcontroller/failure-2ghz.png"></p>
+<br>
+<h2 id="power-consumption">Power Consumption<a hidden class="anchor" aria-hidden="true" href="#power-consumption">#</a></h2>
+<p>At 500 MHz and 1 V, the typical test program draws an average of <strong>789.9 µW</strong>, which is about <strong>1.58 pJ per instruction</strong>. I also measured each instruction on its own, choosing data that maximizes switching. <code>SUB</code> is the most expensive (933.1 µW), because every accumulator bit toggles and the borrow ripples through the full adder. <code>STORE</code> comes second (896.7 µW), since the SRAM read driver swings the entire bus. <code>SHIFT</code> is the cheapest (616.1 µW).</p>
+<p><img alt="Average power per instruction at a 2 ns clock period." loading="lazy" src="/images/microcontroller/power-per-opcode.png"></p>
+<p>Looking at the supply current is quite revealing. The spikes are the dynamic current at each clock edge, but the current never drops to zero between them. That 0.55–0.75 mA floor is static current from the always-on pull-ups of the pseudo-NMOS PLA, and it makes up roughly 70–80 % of the total power at 500 MHz. It is the price paid for a compact and fast decoder.</p>
+<p><img alt="Supply current over time: spikes at each clock edge on top of a static current floor." loading="lazy" src="/images/microcontroller/supply-current.png"></p>
+<br>
+<h2 id="post-layout-simulation">Post-Layout Simulation<a hidden class="anchor" aria-hidden="true" href="#post-layout-simulation">#</a></h2>
+<p>Finally, I extracted the parasitics from the layout and ran the same test program again. The extracted core reproduces the schematic results exactly: 5 → 8 → 5 → 20, with 20 on the bus at the end.</p>
+<p><img alt="Post-layout simulation of the test program, matching the schematic results." loading="lazy" src="/images/microcontroller/extracted-program.png"></p>
+<p>As expected, the wiring capacitance slows everything down. The <code>ADD</code> critical path grows from 250 ps to <strong>616 ps</strong>.</p>
+<p><img alt="Post-layout critical path for ADD: 616 ps from the clock edge to the mux output." loading="lazy" src="/images/microcontroller/extracted-critical-path-add.png"></p>
+<table>
+  <thead>
+      <tr>
+          <th></th>
+          <th>Schematic</th>
+          <th>Extracted layout</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Working clock speed</td>
+          <td>1.25 GHz</td>
+          <td>0.75 GHz</td>
+      </tr>
+      <tr>
+          <td>Critical path (ADD)</td>
+          <td>250 ps</td>
+          <td>616 ps</td>
+      </tr>
+      <tr>
+          <td>Critical path (SUB)</td>
+          <td>683 ps</td>
+          <td>1048.5 ps</td>
+      </tr>
+  </tbody>
+</table>
+<p>The <code>SUB</code> path goes over a nanosecond, and the maximum working clock drops from 1.25 GHz to 0.75 GHz. It is a good reminder of how much the wires matter once the circuit is actually drawn.</p>
+<br>
+<h2 id="conclusion--final-notes">Conclusion &amp; Final Notes<a hidden class="anchor" aria-hidden="true" href="#conclusion--final-notes">#</a></h2>
+<p>Seeing the accumulator step through 5 → 8 → 5 → 20 after weeks of designing adders, shifters and memory cells one transistor at a time was very rewarding. Every block was designed, laid out and simulated on its own, and in the end they all worked together as a real processor core, both in schematic and after layout extraction.</p>
+<p>There is still room for improvement. A carry-lookahead or carry-select adder would shorten the critical path. Stronger clock buffers would keep the clock edges sharp at high frequency. A faster SRAM precharge and read path would allow a shorter cycle time.</p>
+<p>📄 <a href="/papers/MicrocontrollerCoreFullReport.pdf">Read the full project report (PDF)</a></p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="http://localhost:1313/">Vassily Lombard</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a><a class="site-back-link" href="/" aria-label="Go back to the previous page" hidden>
+  <span aria-hidden="true">&larr;</span>
+  <span>Back</span>
+</a>
+<script>
+  (() => {
+    const backLink = document.querySelector(".site-back-link");
+    if (!backLink) return;
+
+    const currentUrl = new URL(window.location.href);
+    const referrerUrl = document.referrer
+      ? new URL(document.referrer, currentUrl)
+      : null;
+
+    if (referrerUrl && referrerUrl.origin === currentUrl.origin) {
+      backLink.href = referrerUrl.href;
+    } else {
+      const basePath = new URL("\/", currentUrl).pathname;
+      const relativePath = currentUrl.pathname.startsWith(basePath)
+        ? currentUrl.pathname.slice(basePath.length)
+        : currentUrl.pathname.replace(/^\/+/, "");
+      if (!relativePath) {
+        backLink.hidden = true;
+        return;
+      }
+
+      const pathParts = relativePath.split("/").filter(Boolean);
+      if (pathParts[pathParts.length - 1] === "index.html") pathParts.pop();
+      pathParts.pop();
+
+      backLink.href = new URL(
+        `${basePath}${pathParts.length ? `${pathParts.join("/")}/` : ""}`,
+        currentUrl.origin,
+      ).href;
+    }
+
+    backLink.hidden = false;
+  })();
+</script>
+
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

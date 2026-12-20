@@ -45,8 +45,14 @@ canonifyURLs = false
     weight = 20
 
   [[menu.main]]
+    identifier = "skills"
+    name = "Skills"
+    url = "/skills/"
+    weight = 25
+
+  [[menu.main]]
     identifier = "papers"
-    name = "Papers/Posters"
+    name = "Reports/Design Projects"
     url = "/papers/"
     weight = 30
 

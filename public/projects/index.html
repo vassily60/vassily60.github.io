@@ -10,7 +10,7 @@
 <meta name="description" content="Below you can find a selection of personal projects I enjoyed working on. Hope you have fun reading about them and don&rsquo;t hesitate to reach out if you have any questions !">
 <meta name="author" content="Vassily Lombard">
 <link rel="canonical" href="http://localhost:1313/projects/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.1261cfed1267a42636df4fb62f6766c2f0896ac8146ea143e3d994375a69d968.css" integrity="sha256-EmHP7RJnpCY230&#43;2L2dmwvCJasgUbqFD49mUN1pp2Wg=" rel="stylesheet">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.5e2cd9877a9b4ea44e512b66a3bf16754b2c3d987ac3671b780df87c2de048c7.css" integrity="sha256-XizZh3qbTqROUStmo78WdUssPZh6w2cbeA34fC3gSMc=" rel="stylesheet">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -164,8 +164,13 @@
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/papers/" title="Papers/Posters">
-                    <span>Papers/Posters</span>
+                <a href="http://localhost:1313/skills/" title="Skills">
+                    <span>Skills</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/papers/" title="Reports/Design Projects">
+                    <span>Reports/Design Projects</span>
                 </a>
             </li>
             <li>
@@ -212,6 +217,36 @@
   <article class="post-entry project-entry">
       
 <figure class="entry-cover">
+        <img loading="lazy" src="http://localhost:1313/images/microcontroller/core-layout.png" alt="">
+</figure>
+    <header class="entry-header">
+      <h2 class="entry-hint-parent">
+        8-bit Microcontroller Core 
+      </h2>
+    </header>
+    
+    <div class="entry-content">
+      <p>
+        
+Project Overview This project is the final step of a semester-long VLSI effort, and the most satisfying one: putting everything together. Over the previous projects I designed an 8-bit adder, an 8-bit barrel shifter, an 8x8 SRAM and a PLA instruction decoder, each one transistor by transistor in Cadence. Here, they all come together into a working 8-bit accumulator-based microcontroller core in a 65 nm process.
+The core runs one 6-bit instruction per clock cycle. The first 3 bits are the opcode, giving eight instructions: NOP, LOAD, STORE, GET, PUT, ADD, SUB and SHIFT. The other 3 bits are either a memory address or a shift amount. Everything is driven by two non-overlapping clock phases, phi1 and phi2, and the core talks to the outside world through an 8-bit bidirectional bus.
+...
+      </p>
+    </div>
+     
+    <footer class="entry-footer"><span>Vassily Lombard</span></footer>
+    
+    <a
+      class="entry-link"
+      aria-label="post link to 8-bit Microcontroller Core"
+      href="http://localhost:1313/projects/microcontroller_core/"
+    ></a>
+  </article>
+      
+
+  <article class="post-entry project-entry">
+      
+<figure class="entry-cover">
         <img loading="lazy" src="http://localhost:1313/images/photopixel.jpg" alt="">
 </figure>
     <header class="entry-header">
@@ -233,6 +268,65 @@
       class="entry-link"
       aria-label="post link to Design and Characterization of a Pixel Readout Chip"
       href="http://localhost:1313/projects/pixel_readout/"
+    ></a>
+  </article>
+      
+
+  <article class="post-entry project-entry">
+      
+<figure class="entry-cover">
+        <img loading="lazy" src="http://localhost:1313/images/ota/ota-schematic.png" alt="">
+</figure>
+    <header class="entry-header">
+      <h2 class="entry-hint-parent">
+        Two-Stage OTA: An Oscilloscope Driver Amplifier 
+      </h2>
+    </header>
+    
+    <div class="entry-content">
+      <p>
+        
+Project Overview Measuring a signal inside a chip sounds simple: plug in an oscilloscope and look. In practice, the circuits on a chip are usually far too weak to drive the oscilloscope directly. A scope input looks like a 1 MΩ resistor in parallel with a 20 pF capacitor, which is a heavy load for a tiny on-chip node. Connect them directly and the signal gets distorted or slowed down, so what you see on the screen is no longer what is happening on the chip.
+...
+      </p>
+    </div>
+     
+    <footer class="entry-footer"><span>Vassily Lombard</span></footer>
+    
+    <a
+      class="entry-link"
+      aria-label="post link to Two-Stage OTA: An Oscilloscope Driver Amplifier"
+      href="http://localhost:1313/projects/two_stage_ota/"
+    ></a>
+  </article>
+      
+
+  <article class="post-entry project-entry">
+      
+<figure class="entry-cover">
+        <img loading="lazy" src="http://localhost:1313/images/microcontroller/pla-layout.png" alt="">
+</figure>
+    <header class="entry-header">
+      <h2 class="entry-hint-parent">
+        PLA Instruction Decoder 
+      </h2>
+    </header>
+    
+    <div class="entry-content">
+      <p>
+        
+Project Overview This project covers the last blocks needed to complete my 8-bit microcontroller core. The adder, barrel shifter and SRAM were already done. What was still missing was the instruction decoder, which tells every other block what to do, and three smaller supporting blocks: an 8-bit level-sensitive latch, an 8-bit 3-to-1 multiplexer and an 8-bit bus driver.
+To keep things manageable in Cadence, each supporting block was designed as a single-bit cell first and then replicated 8 times.
+...
+      </p>
+    </div>
+     
+    <footer class="entry-footer"><span>Vassily Lombard</span></footer>
+    
+    <a
+      class="entry-link"
+      aria-label="post link to PLA Instruction Decoder"
+      href="http://localhost:1313/projects/instruction_decoder/"
     ></a>
   </article>
       
@@ -354,99 +448,19 @@ I wrote a small processor in Verilog. It has four 8 bit registers, a shared 8 bi
       href="http://localhost:1313/projects/fsmprocessor/"
     ></a>
   </article>
-      
-
-  <article class="post-entry project-entry">
-      
-<figure class="entry-cover">
-        <img loading="lazy" src="http://localhost:1313/images/fpga.jpg" alt="">
-</figure>
-    <header class="entry-header">
-      <h2 class="entry-hint-parent">
-        FPGA Digital Piano 
-      </h2>
-    </header>
-    
-    <div class="entry-content">
-      <p>
-        
-Project Goal I designed a digital piano on an FPGA that turns switch and push-button inputs into musical notes. The system decodes the selected note, generates the correct tone using a clock divider, and displays the note and octave on a four-digit seven-segment display.
-How It Works Encoded the seven natural notes using one-hot switch inputs. Used push-buttons to select flats, sharps, and the upper octave. Converted the selected note into a divider value based on the desired audio frequency. Generated the speaker clock with a counter and toggle-based clock divider. Scanned the seven-segment display to show the note letter, octave, and sharp indicator. Added reset and silence behavior for invalid or empty switch combinations. Verification I created VHDL testbench stimulus to exercise the complete range of inputs, including all seven notes, sharps, flats, octave changes, silence, rapid switching, and non-sequential note changes. The simulations confirmed that the input signals and display outputs responded to the programmed test cases.
-...
-      </p>
-    </div>
-     
-    <footer class="entry-footer"><span>Vassily Lombard</span></footer>
-    
-    <a
-      class="entry-link"
-      aria-label="post link to FPGA Digital Piano"
-      href="http://localhost:1313/projects/digital_electronics_piano/"
-    ></a>
-  </article>
-      
-
-  <article class="post-entry project-entry">
-      
-<figure class="entry-cover">
-        <img loading="lazy" src="http://localhost:1313/images/cover.jpg" alt="Drone and Satellite taking photos at different altitudes">
-</figure>
-    <header class="entry-header">
-      <h2 class="entry-hint-parent">
-        GPS-Free Drone Navigation Using Computer Vision 
-      </h2>
-    </header>
-    
-    <div class="entry-content">
-      <p>
-        View on GitHub · Read the paper
-In Summary This project builds a visual localization pipeline that estimates a drone’s GPS position by matching its camera feed against a pre-loaded satellite map — no GPS, no wireless signal required. It compares two classical feature matching algorithms, SIFT and ORB, and tests them under various degraded image conditions to find out where each one breaks down.
-Context &amp; Motivation I have always been fascinated by the idea that a machine can look at the world and figure out where it is, the same way you might recognize a neighborhood from a window seat on a plane. When I came across the problem of GPS-denied drone navigation, it felt like the perfect intersection of computer vision, real-world constraints, and genuinely high stakes applications — search and rescue, military operations, remote exploration. The question that really hooked me was not just “can we do this?” but “how robust is it really?” Most research papers test their algorithms under near-perfect conditions, but in the real world, images are blurry, noisy, and low resolution. I wanted to know exactly at what point the system stops working — and whether the choice of algorithm actually matters. ...
-      </p>
-    </div>
-     
-    <footer class="entry-footer"><span>Vassily Lombard</span></footer>
-    
-    <a
-      class="entry-link"
-      aria-label="post link to GPS-Free Drone Navigation Using Computer Vision"
-      href="http://localhost:1313/projects/drone_imaging/"
-    ></a>
-  </article>
-      
-
-  <article class="post-entry project-entry">
-      
-<figure class="entry-cover">
-        <img loading="lazy" src="http://localhost:1313/images/robotsign.png" alt="">
-</figure>
-    <header class="entry-header">
-      <h2 class="entry-hint-parent">
-        Sign Language Controlled Robot 
-      </h2>
-    </header>
-    
-    <div class="entry-content">
-      <p>
-        View on GitHub · Read the paper
-I Built a Robot That Understands Sign Language The Idea I wanted to build a robot that you could control just by showing it hand signs, no remote, no keyboard, just American Sign Language (ASL). The goal was to keep it simple, fast, and cheap enough for anyone to build.
-How It Works The system has two main parts:
-A camera mounted on a small robot (built with a Raspberry Pi) A nearby laptop that does the “thinking” The robot takes a picture of your hand sign and sends it wirelessly to the laptop. The laptop figures out which sign you made and sends the answer back. The robot then moves in that direction.
-...
-      </p>
-    </div>
-     
-    <footer class="entry-footer"><span>Vassily Lombard</span></footer>
-    
-    <a
-      class="entry-link"
-      aria-label="post link to Sign Language Controlled Robot"
-      href="http://localhost:1313/projects/sign_language/"
-    ></a>
-  </article>
    
 </div>
+  
+<footer class="page-footer">
+  <nav class="pagination">
+     
+    <a class="next" href="http://localhost:1313/projects/page/2/">
+      Next&nbsp;&nbsp;»
+    </a>
     
+  </nav>
+</footer>
+  
     </main>
     
 <footer class="footer">

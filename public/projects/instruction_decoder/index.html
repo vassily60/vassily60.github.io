@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>PLA Instruction Decoder | Vassily Lombard</title>
+<meta name="keywords" content="">
+<meta name="description" content="A pseudo-NMOS PLA instruction decoder, along with the latch, 3-to-1 multiplexer and bus driver needed to complete an 8-bit microcontroller core.">
+<meta name="author" content="Vassily Lombard">
+<link rel="canonical" href="http://localhost:1313/projects/instruction_decoder/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.5e2cd9877a9b4ea44e512b66a3bf16754b2c3d987ac3671b780df87c2de048c7.css" integrity="sha256-XizZh3qbTqROUStmo78WdUssPZh6w2cbeA34fC3gSMc=" rel="stylesheet">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/projects/instruction_decoder/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N5PRQJQF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [["\\(", "\\)"], ["$", "$"]],
+      displayMath: [["$$", "$$"]],
+      processEscapes: true,
+    },
+    svg: { fontCache: "global" },
+  };
+</script>
+<script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
+  defer
+></script>
+<script>
+  document.documentElement.classList.add("scroll-reveal-ready");
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const revealItems = document.querySelectorAll(
+      ".home-hero, .home-section, .project-card, .post-entry, .project-entry, .experience-media, .experience-card, .page-header",
+    );
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("is-visible", entry.isIntersecting);
+        });
+      },
+      { threshold: 0.08, rootMargin: "-4% 0px -8%" },
+    );
+
+    revealItems.forEach((item, index) => {
+      item.classList.add("scroll-reveal");
+      item.style.setProperty(
+        "--reveal-delay",
+        `${Math.min(index * 50, 250)}ms`,
+      );
+      observer.observe(item);
+    });
+  });
+</script>
+
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="Vassily Lombard (Alt + H)">Vassily Lombard</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="http://localhost:1313/posts/" title="Posts">
+                    <span>Posts</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/projects/" title="Projects">
+                    <span>Projects</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/skills/" title="Skills">
+                    <span>Skills</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/papers/" title="Reports/Design Projects">
+                    <span>Reports/Design Projects</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/readings/" title="Readings">
+                    <span>Readings</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/experience/" title="Experiences">
+                    <span>Experiences</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <div class="breadcrumbs"><a href="http://localhost:1313/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/projects/">Projects</a></div>
+    <h1 class="post-title entry-hint-parent">
+      PLA Instruction Decoder
+    </h1>
+    <div class="post-description">
+      A pseudo-NMOS PLA instruction decoder, along with the latch, 3-to-1 multiplexer and bus driver needed to complete an 8-bit microcontroller core.
+    </div>
+    <div class="post-meta"><span>Vassily Lombard</span>
+
+</div>
+  </header> 
+<figure class="entry-cover">
+        <img loading="eager" src="http://localhost:1313/images/microcontroller/pla-layout.png" alt="">
+        
+</figure><div class="toc">
+    <details >
+        <summary accesskey="c" title="(Alt + C)">
+            <span class="details">Table of Contents</span>
+        </summary>
+
+        <div class="inner"><ul>
+                <li>
+                    <a href="#project-overview" aria-label="Project Overview">Project Overview</a></li>
+                <li>
+                    <a href="#level-sensitive-latch" aria-label="Level-Sensitive Latch">Level-Sensitive Latch</a></li>
+                <li>
+                    <a href="#3-to-1-multiplexer" aria-label="3-to-1 Multiplexer">3-to-1 Multiplexer</a></li>
+                <li>
+                    <a href="#bus-driver" aria-label="Bus Driver">Bus Driver</a></li>
+                <li>
+                    <a href="#the-instruction-decoder-pla" aria-label="The Instruction Decoder (PLA)">The Instruction Decoder (PLA)</a></li>
+                <li>
+                    <a href="#verification" aria-label="Verification">Verification</a></li>
+                <li>
+                    <a href="#conclusion--final-notes" aria-label="Conclusion &amp; Final Notes">Conclusion &amp; Final Notes</a>
+                </li>
+            </ul>
+        </div>
+    </details>
+</div>
+
+  <div class="post-content"><br>
+<h2 id="project-overview">Project Overview<a hidden class="anchor" aria-hidden="true" href="#project-overview">#</a></h2>
+<p>This project covers the last blocks needed to complete my 8-bit <a href="/projects/microcontroller_core/">microcontroller core</a>. The <a href="/projects/8bitadder/">adder</a>, <a href="/projects/8bitbarrelshifter/">barrel shifter</a> and <a href="/projects/8x8sram/">SRAM</a> were already done. What was still missing was the <strong>instruction decoder</strong>, which tells every other block what to do, and three smaller supporting blocks: an 8-bit level-sensitive latch, an 8-bit 3-to-1 multiplexer and an 8-bit bus driver.</p>
+<p>To keep things manageable in Cadence, each supporting block was designed as a single-bit cell first and then replicated 8 times.</p>
+<br>
+<h2 id="level-sensitive-latch">Level-Sensitive Latch<a hidden class="anchor" aria-hidden="true" href="#level-sensitive-latch">#</a></h2>
+<p>The latch uses three inverters (storage, feedback and an output buffer) and two transmission gates, one at the input and one closing the feedback loop. When the clock is high, the input flows straight through. When it is low, the input is cut off and the feedback loop holds the value.</p>
+<p><img alt="Schematic of the 1-bit level-sensitive latch with two transmission gates." loading="lazy" src="/images/microcontroller/latch-1bit.png"></p>
+<p>The latches hold the accumulator value and the control signals, so the whole core depends on them working properly. The simulation below checks that the output follows the input while the clock is high and holds its value otherwise.</p>
+<p><img alt="Testbench simulation of the 1-bit latch." loading="lazy" src="/images/microcontroller/latch-simulation.png"></p>
+<br>
+<h2 id="3-to-1-multiplexer">3-to-1 Multiplexer<a hidden class="anchor" aria-hidden="true" href="#3-to-1-multiplexer">#</a></h2>
+<p>The 3-to-1 mux chooses what gets written into the accumulator: the value from memory, the adder result or the shifter result. It is simply two 2-to-1 muxes in a row, with the same transistor sizing as the muxes in the barrel shifter.</p>
+<p><img alt="Schematic of the 1-bit 3-to-1 multiplexer built from two 2-to-1 muxes." loading="lazy" src="/images/microcontroller/mux-3to1-1bit.png"></p>
+<br>
+<h2 id="bus-driver">Bus Driver<a hidden class="anchor" aria-hidden="true" href="#bus-driver">#</a></h2>
+<p>The bus driver is a tristate buffer. It lets the core drive the shared bus when needed, and otherwise releases it (high impedance) so the memory or the outside world can use it instead.</p>
+<p><img alt="Transistor-level schematic of the 1-bit tristate bus driver." loading="lazy" src="/images/microcontroller/bus-driver-1bit.png"></p>
+<br>
+<h2 id="the-instruction-decoder-pla">The Instruction Decoder (PLA)<a hidden class="anchor" aria-hidden="true" href="#the-instruction-decoder-pla">#</a></h2>
+<p>The decoder is the brain of the core. It reads the 3-bit opcode and turns it into the control signals for the rest of the datapath: which mux input to select, whether to subtract, when to read or write memory, and who gets to drive the bus.</p>
+<p>I implemented it as a <strong>pseudo-NMOS PLA</strong> (programmable logic array). First, I minimized the logic with Espresso, then mapped it onto an AND plane and an OR plane. Each line has a weak always-on PMOS pull-up (150 nm wide), and the NMOS transistors doing the logic are 240 nm wide, so the lines pull down quickly without being left floating.</p>
+<p><img alt="The AND plane of the PLA." loading="lazy" src="/images/microcontroller/pla-and-plane.png"></p>
+<p><img alt="The OR plane of the PLA." loading="lazy" src="/images/microcontroller/pla-or-plane.png"></p>
+<p>Then I added inverters at the output of each OR column to get the correct polarity. I also buffered the inputs with two inverters each, so they can drive the many gates in the AND plane without slowing down. The full schematic and layout are shown below.</p>
+<p><img alt="Full PLA schematic with input buffers, the AND/OR planes and output inverters." loading="lazy" src="/images/microcontroller/pla-schematic.png"></p>
+<p><img alt="Physical layout of the complete PLA." loading="lazy" src="/images/microcontroller/pla-layout.png"></p>
+<p>The pseudo-NMOS style keeps the PLA compact and fast, but it has a cost: the pull-ups are always on, so the decoder draws static current even when nothing is switching. This shows up clearly later, in the power measurements of the full core.</p>
+<br>
+<h2 id="verification">Verification<a hidden class="anchor" aria-hidden="true" href="#verification">#</a></h2>
+<p>To verify the decoder, I stepped the opcode through all eight values (10 ns each) and checked every output against the expected truth table:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Opcode</th>
+          <th>Instruction</th>
+          <th>sub</th>
+          <th>mux (mem / add / shift)</th>
+          <th>byp</th>
+          <th>drv</th>
+          <th>rd</th>
+          <th>wr</th>
+          <th>ldb</th>
+          <th>stb</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>000</td>
+          <td>NOP</td>
+          <td>0</td>
+          <td>0 / 0 / 1</td>
+          <td>1</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+      </tr>
+      <tr>
+          <td>001</td>
+          <td>LOAD</td>
+          <td>0</td>
+          <td>0 / 0 / 1</td>
+          <td>1</td>
+          <td>0</td>
+          <td>0</td>
+          <td>1</td>
+          <td>1</td>
+          <td>0</td>
+      </tr>
+      <tr>
+          <td>010</td>
+          <td>STORE</td>
+          <td>0</td>
+          <td>0 / 0 / 1</td>
+          <td>1</td>
+          <td>0</td>
+          <td>1</td>
+          <td>0</td>
+          <td>0</td>
+          <td>1</td>
+      </tr>
+      <tr>
+          <td>011</td>
+          <td>GET</td>
+          <td>0</td>
+          <td>1 / 0 / 0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>1</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+      </tr>
+      <tr>
+          <td>100</td>
+          <td>PUT</td>
+          <td>0</td>
+          <td>0 / 0 / 1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>0</td>
+          <td>1</td>
+          <td>0</td>
+          <td>0</td>
+      </tr>
+      <tr>
+          <td>101</td>
+          <td>ADD</td>
+          <td>0</td>
+          <td>0 / 1 / 0</td>
+          <td>1</td>
+          <td>0</td>
+          <td>1</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+      </tr>
+      <tr>
+          <td>110</td>
+          <td>SUB</td>
+          <td>1</td>
+          <td>0 / 1 / 0</td>
+          <td>1</td>
+          <td>0</td>
+          <td>1</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+      </tr>
+      <tr>
+          <td>111</td>
+          <td>SHIFT</td>
+          <td>0</td>
+          <td>0 / 0 / 1</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+      </tr>
+  </tbody>
+</table>
+<p>The bus and memory outputs behave as expected: <code>drv</code> is high only for <code>PUT</code>, <code>ldb</code> only for <code>LOAD</code> and <code>stb</code> only for <code>STORE</code>, while <code>rd</code> is high for <code>STORE</code>, <code>GET</code>, <code>ADD</code> and <code>SUB</code>.</p>
+<p><img alt="Decoder bus and memory outputs: drv high only for PUT, ldb only for LOAD, stb only for STORE." loading="lazy" src="/images/microcontroller/decoder-bus-outputs.png"></p>
+<p>The mux select lines are one-hot: memory for <code>GET</code>, the adder for <code>ADD</code> and <code>SUB</code>, and the shifter for everything else. <code>sub</code> is only high for <code>SUB</code>, and <code>wr</code> for <code>LOAD</code> and <code>PUT</code>.</p>
+<p><img alt="Decoder mux-select, subtract and write outputs as the opcode steps through all eight instructions." loading="lazy" src="/images/microcontroller/decoder-mux-outputs.png"></p>
+<p>You can spot a few short glitches at the opcode boundaries. These are static hazards, a classic side effect of pseudo-NMOS logic. In the core they are harmless, because every control output is latched or gated by <code>phi1</code> before it reaches the datapath.</p>
+<br>
+<h2 id="conclusion--final-notes">Conclusion &amp; Final Notes<a hidden class="anchor" aria-hidden="true" href="#conclusion--final-notes">#</a></h2>
+<p>With the decoder and its three supporting blocks done, every piece of the microcontroller was finally ready. The PLA correctly decodes all eight instructions, and the latch, mux and bus driver give the datapath the storage, routing and bus control it needs. The next step was to put everything together, which you can read about in the <a href="/projects/microcontroller_core/">microcontroller core</a> project.</p>
+<p>📄 <a href="/papers/PS9%20VLSI%20Instruction%20Decoder%20%281%29.pdf">Read the full project report (PDF)</a></p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="http://localhost:1313/">Vassily Lombard</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a><a class="site-back-link" href="/" aria-label="Go back to the previous page" hidden>
+  <span aria-hidden="true">&larr;</span>
+  <span>Back</span>
+</a>
+<script>
+  (() => {
+    const backLink = document.querySelector(".site-back-link");
+    if (!backLink) return;
+
+    const currentUrl = new URL(window.location.href);
+    const referrerUrl = document.referrer
+      ? new URL(document.referrer, currentUrl)
+      : null;
+
+    if (referrerUrl && referrerUrl.origin === currentUrl.origin) {
+      backLink.href = referrerUrl.href;
+    } else {
+      const basePath = new URL("\/", currentUrl).pathname;
+      const relativePath = currentUrl.pathname.startsWith(basePath)
+        ? currentUrl.pathname.slice(basePath.length)
+        : currentUrl.pathname.replace(/^\/+/, "");
+      if (!relativePath) {
+        backLink.hidden = true;
+        return;
+      }
+
+      const pathParts = relativePath.split("/").filter(Boolean);
+      if (pathParts[pathParts.length - 1] === "index.html") pathParts.pop();
+      pathParts.pop();
+
+      backLink.href = new URL(
+        `${basePath}${pathParts.length ? `${pathParts.join("/")}/` : ""}`,
+        currentUrl.origin,
+      ).href;
+    }
+
+    backLink.hidden = false;
+  })();
+</script>
+
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

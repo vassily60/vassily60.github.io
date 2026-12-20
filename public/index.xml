@@ -9,11 +9,32 @@
     <lastBuildDate>Thu, 21 May 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>8-bit Microcontroller Core</title>
+      <link>http://localhost:1313/projects/microcontroller_core/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/microcontroller_core/</guid>
+      <description>Putting it all together: a complete 8-bit accumulator-based microcontroller core designed, laid out and verified at the transistor level in 65 nm.</description>
+    </item>
+    <item>
       <title>Design and Characterization of a Pixel Readout Chip</title>
       <link>http://localhost:1313/projects/pixel_readout/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/projects/pixel_readout/</guid>
       <description>A pixel readout chip mixing both rolling and global shutter.</description>
+    </item>
+    <item>
+      <title>Two-Stage OTA: An Oscilloscope Driver Amplifier</title>
+      <link>http://localhost:1313/projects/two_stage_ota/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/two_stage_ota/</guid>
+      <description>A low-power two-stage CMOS OTA in feedback, designed to buffer on-chip signals so they can be measured with an oscilloscope.</description>
+    </item>
+    <item>
+      <title>PLA Instruction Decoder</title>
+      <link>http://localhost:1313/projects/instruction_decoder/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/instruction_decoder/</guid>
+      <description>A pseudo-NMOS PLA instruction decoder, along with the latch, 3-to-1 multiplexer and bus driver needed to complete an 8-bit microcontroller core.</description>
     </item>
     <item>
       <title>8x8 SRAM</title>
@@ -221,6 +242,20 @@
       <description>Jean-Paul Sartre&amp;#39;s first and most famous novel</description>
     </item>
     <item>
+      <title>Reports and Design Projects</title>
+      <link>http://localhost:1313/papers/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/papers/</guid>
+      <description>I listed below a few project reports I worked on. I also included a few posters I presented at conferences.</description>
+    </item>
+    <item>
+      <title>Skills</title>
+      <link>http://localhost:1313/skills/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/skills/</guid>
+      <description>A map of the skills behind my projects, and where each one shows up.</description>
+    </item>
+    <item>
       <title>SPQR - Mary Beard</title>
       <link>http://localhost:1313/readings/spqr/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -233,13 +268,6 @@
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/readings/lerougeetnoir/</guid>
       <description>Stendhal&amp;#39;s novel about social ambition in the post Napoleonic era</description>
-    </item>
-    <item>
-      <title>Unpublished Papers and Posters</title>
-      <link>http://localhost:1313/papers/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/papers/</guid>
-      <description>I listed below a few unpublished papers I worked on. They act as a proof of my research skills and my ability to work on a project from start to finish. I also included a few posters I presented at conferences.</description>
     </item>
   </channel>
 </rss>

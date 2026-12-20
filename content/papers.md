@@ -1,6 +1,6 @@
 ---
-title: "Unpublished Papers and Posters"
-description: "I listed below a few unpublished papers I worked on. They act as a proof of my research skills and my ability to work on a project from start to finish. I also included a few posters I presented at conferences."
+title: "Reports and Design Projects"
+description: "I listed below a few project reports I worked on. I also included a few posters I presented at conferences."
 layout: "page"
 url: "/papers/"
 ShowToc: false
@@ -11,12 +11,107 @@ hideMeta: true
   <section class="papers-section" aria-labelledby="papers-heading">
     <header class="papers-section-header">
       <p class="papers-kicker"></p>
-      <h2 id="papers-heading">Papers</h2>
+      <h2 id="papers-heading">Papers and Design Project Reports</h2>
       <p></p>
     </header>
     <ol class="citation-list">
       <li class="citation-item">
         <span class="citation-index" aria-hidden="true">01</span>
+        <div class="citation-content">
+          <p class="citation-type"></p>
+          <h3><cite>Design of a Simple Microcontroller Core</cite></h3>
+          <p class="citation-details">EE E4321 VLSI Design, Final Project. (Dec. 2026).</p>
+          <div class="citation-links">
+            <a class="citation-link" href="/papers/MicrocontrollerCoreFullReport.pdf">View PDF <span aria-hidden="true">↗</span></a>
+            <a class="citation-link" href="/projects/microcontroller_core/">Read the project post <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="citation-item">
+        <span class="citation-index" aria-hidden="true">02</span>
+        <div class="citation-content">
+          <p class="citation-type"></p>
+          <h3><cite>CMOS Oscilloscope Driver Amplifier: A Two-Stage OTA Design</cite></h3>
+          <p class="citation-details">Analog Circuit Design Project. (Dec. 2026).</p>
+          <div class="citation-links">
+            <a class="citation-link" href="/papers/Analog%20Project%20Final%20Report.pdf">View PDF <span aria-hidden="true">↗</span></a>
+            <a class="citation-link" href="/projects/two_stage_ota/">Read the project post <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="citation-item">
+        <span class="citation-index" aria-hidden="true">03</span>
+        <div class="citation-content">
+          <p class="citation-type"></p>
+          <h3><cite>Design of a Two-Channel TE Mode Multiplexer Using Phase-Matched Slab Waveguide Couplers</cite></h3>
+          <p class="citation-details">Fundamentals of Photonics, Final Project. (Dec. 2026).</p>
+          <div class="citation-links">
+            <a class="citation-link" href="/papers/Design_of_a_Two_Channel_TE_Mode_MultiplexerUsing_Phase_Matched_Slab_Waveguide_Couplers%20%281%29.pdf">View PDF <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="citation-item">
+        <span class="citation-index" aria-hidden="true">04</span>
+        <div class="citation-content">
+          <p class="citation-type"></p>
+          <h3><cite>PLA Instruction Decoder and Supporting Datapath Blocks</cite></h3>
+          <p class="citation-details">EE E4321 VLSI Design, Design Project. (Dec. 2026).</p>
+          <div class="citation-links">
+            <a class="citation-link" href="/papers/PS9%20VLSI%20Instruction%20Decoder%20%281%29.pdf">View PDF <span aria-hidden="true">↗</span></a>
+            <a class="citation-link" href="/projects/instruction_decoder/">Read the project post <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="citation-item">
+        <span class="citation-index" aria-hidden="true">05</span>
+        <div class="citation-content">
+          <p class="citation-type"></p>
+          <h3><cite>8x8 SRAM with Row Decoder, Precharge and Differential Sensing</cite></h3>
+          <p class="citation-details">EE E4321 VLSI Design, Design Project. (Dec. 2026).</p>
+          <div class="citation-links">
+            <a class="citation-link" href="/papers/PS8_VLSI%20%281%29.pdf">View PDF <span aria-hidden="true">↗</span></a>
+            <a class="citation-link" href="/projects/8x8sram/">Read the project post <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="citation-item">
+        <span class="citation-index" aria-hidden="true">06</span>
+        <div class="citation-content">
+          <p class="citation-type"></p>
+          <h3><cite>8-bit Logical Left Barrel Shifter</cite></h3>
+          <p class="citation-details">EE E4321 VLSI Design, Design Project. (Dec. 2026).</p>
+          <div class="citation-links">
+            <a class="citation-link" href="/papers/PS7_VLSI.pdf">View PDF <span aria-hidden="true">↗</span></a>
+            <a class="citation-link" href="/projects/8bitbarrelshifter/">Read the project post <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="citation-item">
+        <span class="citation-index" aria-hidden="true">07</span>
+        <div class="citation-content">
+          <p class="citation-type"></p>
+          <h3><cite>8-bit Ripple-Carry Adder/Subtractor</cite></h3>
+          <p class="citation-details">EE E4321 VLSI Design, Design Project. (Nov. 2026).</p>
+          <div class="citation-links">
+            <a class="citation-link" href="/papers/PS6%20VLSI%20.pdf">View PDF <span aria-hidden="true">↗</span></a>
+            <a class="citation-link" href="/projects/8bitadder/">Read the project post <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="citation-item">
+        <span class="citation-index" aria-hidden="true">08</span>
+        <div class="citation-content">
+          <p class="citation-type"></p>
+          <h3><cite>FPGA Digital Piano in VHDL</cite></h3>
+          <p class="citation-details">EE 3082 Digital Electronics Lab. (Oct. 2026).</p>
+          <div class="citation-links">
+            <a class="citation-link" href="/papers/DigitalElectronics.pdf">View PDF <span aria-hidden="true">↗</span></a>
+            <a class="citation-link" href="/projects/digital_electronics_piano/">Read the project post <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="citation-item">
+        <span class="citation-index" aria-hidden="true">09</span>
         <div class="citation-content">
           <p class="citation-type"></p>
           <h3><cite>Flying Blind: A Comparison of SIFT and ORB for GPS-Free Drone Localization under Image Degradation</cite></h3>
@@ -25,7 +120,7 @@ hideMeta: true
         </div>
       </li>
       <li class="citation-item">
-        <span class="citation-index" aria-hidden="true">02</span>
+        <span class="citation-index" aria-hidden="true">10</span>
         <div class="citation-content">
           <p class="citation-type"></p>
           <h3><cite>Sign Language-Controlled Robot: A Simple and Time-Efficient Approach to Human-Machine Interaction</cite></h3>
@@ -34,7 +129,7 @@ hideMeta: true
         </div>
       </li>
       <li class="citation-item">
-        <span class="citation-index" aria-hidden="true">03</span>
+        <span class="citation-index" aria-hidden="true">11</span>
         <div class="citation-content">
           <p class="citation-type"></p>
           <h3><cite>System analysis of a generalized single-legged jumping robot for improved mobility over difficult terrain</cite></h3>

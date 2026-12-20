@@ -1068,3 +1068,9 @@ a:focus-visible {
     gap: 0.7rem;
   }
 }
+
+.citation-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}

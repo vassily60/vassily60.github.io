@@ -1,0 +1,62 @@
+{{- define "main" }}
+{{- /*
+  Skills web page. Data lives in data/skills.yaml; the interactive graph is drawn by
+  assets/js/skills-graph.js and styled in assets/css/extended/skills.css.
+  Project items are resolved here from content/projects/ so titles, descriptions and
+  cover images stay in sync with the project pages (drafts / missing pages are skipped).
+*/ -}}
+{{- $d := site.Data.skills }}
+{{- $items := dict }}
+{{- range $key, $it := $d.items }}
+  {{- if $it.project }}
+    {{- with site.GetPage (printf "/projects/%s" $it.project) }}
+      {{- if .RelPermalink }}
+        {{- $img := "" }}
+        {{- with .Params.cover }}{{ with .image }}{{ $img = . }}{{ end }}{{ end }}
+        {{- $items = merge $items (dict $key (dict "title" .Title "url" .RelPermalink "desc" (.Description | default "") "image" $img "kind" "Project")) }}
+      {{- end }}
+    {{- end }}
+  {{- else }}
+    {{- $items = merge $items (dict $key (dict "title" $it.title "url" (relURL $it.url) "desc" ($it.desc | default "") "image" ($it.image | default "") "kind" ($it.kind | default "Experience"))) }}
+  {{- end }}
+{{- end }}
+{{- $payload := dict "categories" $d.categories "skills" $d.skills "items" $items "photo" ("/images/photovassily.jpeg" | relURL) }}
+
+<article class="skills-page">
+  <header class="skills-header">
+    <p class="skills-kicker">Skills map</p>
+    <h1 class="skills-title">{{ .Title }}</h1>
+    <div class="skills-intro">{{ .Content }}</div>
+  </header>
+
+  <section class="skills-index" aria-labelledby="skills-index-heading">
+    <div class="skills-index-top">
+      <h2 id="skills-index-heading" class="skills-index-heading">All skills</h2>
+      <label class="skills-search">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="skills-search" type="search" placeholder="Find a skill, a tool or a project" autocomplete="off" aria-label="Find a skill">
+      </label>
+    </div>
+    <p class="skills-count" id="skills-count" aria-live="polite"></p>
+    <div class="skills-index-groups" id="skills-index"></div>
+  </section>
+
+  <section class="skills-stage" id="skills-stage" aria-label="Interactive skills web" tabindex="0">
+    <svg id="skills-svg" class="skills-svg" role="img" aria-label="Web of skills grouped by field. Use the list above for an accessible version."></svg>
+    <div class="skills-controls" role="group" aria-label="Zoom controls">
+      <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+      <button type="button" data-zoom="out" aria-label="Zoom out">&minus;</button>
+      <button type="button" data-zoom="fit" aria-label="Show the whole web">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="skills-hint">Drag to move &middot; scroll or pinch to zoom &middot; click a circle</p>
+    <aside class="skills-panel" id="skills-panel" aria-live="polite" hidden></aside>
+    <noscript><p class="skills-noscript">The interactive web needs JavaScript. You can still browse my <a href="/projects/">projects</a>.</p></noscript>
+  </section>
+</article>
+
+<script>window.SKILLS_DATA = {{ $payload | jsonify | safeJS }};</script>
+{{- $js := resources.Get "js/skills-graph.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- end }}

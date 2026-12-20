@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Skills | Vassily Lombard</title>
+<meta name="keywords" content="">
+<meta name="description" content="A map of the skills behind my projects, and where each one shows up.">
+<meta name="author" content="Vassily Lombard">
+<link rel="canonical" href="http://localhost:1313/skills/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.5e2cd9877a9b4ea44e512b66a3bf16754b2c3d987ac3671b780df87c2de048c7.css" integrity="sha256-XizZh3qbTqROUStmo78WdUssPZh6w2cbeA34fC3gSMc=" rel="stylesheet">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/skills/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N5PRQJQF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script><script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [["\\(", "\\)"], ["$", "$"]],
+      displayMath: [["$$", "$$"]],
+      processEscapes: true,
+    },
+    svg: { fontCache: "global" },
+  };
+</script>
+<script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
+  defer
+></script>
+<script>
+  document.documentElement.classList.add("scroll-reveal-ready");
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const revealItems = document.querySelectorAll(
+      ".home-hero, .home-section, .project-card, .post-entry, .project-entry, .experience-media, .experience-card, .page-header",
+    );
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("is-visible", entry.isIntersecting);
+        });
+      },
+      { threshold: 0.08, rootMargin: "-4% 0px -8%" },
+    );
+
+    revealItems.forEach((item, index) => {
+      item.classList.add("scroll-reveal");
+      item.style.setProperty(
+        "--reveal-delay",
+        `${Math.min(index * 50, 250)}ms`,
+      );
+      observer.observe(item);
+    });
+  });
+</script>
+
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="Vassily Lombard (Alt + H)">Vassily Lombard</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="http://localhost:1313/posts/" title="Posts">
+                    <span>Posts</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/projects/" title="Projects">
+                    <span>Projects</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/skills/" title="Skills">
+                    <span class="active">Skills</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/papers/" title="Reports/Design Projects">
+                    <span>Reports/Design Projects</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/readings/" title="Readings">
+                    <span>Readings</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/experience/" title="Experiences">
+                    <span>Experiences</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="skills-page">
+  <header class="skills-header">
+    <p class="skills-kicker">Skills map</p>
+    <h1 class="skills-title">Skills</h1>
+    <div class="skills-intro"><p>This is a map of the things I have learned to do, pulled from the projects, reports and internships on this website. Every circle is a skill, and the bigger it is, the more often it shows up in my work. Threads connect skills that I used together.</p>
+<p>Click a skill to see the projects behind it. You can drag the web around, zoom with the scroll wheel (or pinch on a phone), or use the list just below to jump straight to something.</p>
+</div>
+  </header>
+
+  <section class="skills-index" aria-labelledby="skills-index-heading">
+    <div class="skills-index-top">
+      <h2 id="skills-index-heading" class="skills-index-heading">All skills</h2>
+      <label class="skills-search">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="skills-search" type="search" placeholder="Find a skill, a tool or a project" autocomplete="off" aria-label="Find a skill">
+      </label>
+    </div>
+    <p class="skills-count" id="skills-count" aria-live="polite"></p>
+    <div class="skills-index-groups" id="skills-index"></div>
+  </section>
+
+  <section class="skills-stage" id="skills-stage" aria-label="Interactive skills web" tabindex="0">
+    <svg id="skills-svg" class="skills-svg" role="img" aria-label="Web of skills grouped by field. Use the list above for an accessible version."></svg>
+    <div class="skills-controls" role="group" aria-label="Zoom controls">
+      <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+      <button type="button" data-zoom="out" aria-label="Zoom out">&minus;</button>
+      <button type="button" data-zoom="fit" aria-label="Show the whole web">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="skills-hint">Drag to move &middot; scroll or pinch to zoom &middot; click a circle</p>
+    <aside class="skills-panel" id="skills-panel" aria-live="polite" hidden></aside>
+    <noscript><p class="skills-noscript">The interactive web needs JavaScript. You can still browse my <a href="/projects/">projects</a>.</p></noscript>
+  </section>
+</article>
+
+<script>window.SKILLS_DATA = {"categories":[{"blurb":"Amplifiers, references and pixel readout, where every microvolt and microamp counts.","color":"analog","id":"analog","label":"Analog \u0026 Mixed-Signal","lines":["Analog \u0026","Mixed-Signal"]},{"blurb":"Building digital blocks transistor by transistor, all the way to a full microcontroller core.","color":"vlsi","id":"vlsi","label":"Digital VLSI","lines":["Digital","VLSI"]},{"blurb":"Describing hardware in Verilog and VHDL, and thinking about how a processor is organised.","color":"digital","id":"digital","label":"Digital Design \u0026 Architecture","lines":["Digital","Design"]},{"blurb":"Teaching computers to see and to reason about images, from classical features to deep networks.","color":"ml","id":"ml","label":"Vision \u0026 Machine Learning","lines":["Vision \u0026","ML"]},{"blurb":"Small computers, sensors and motors, and the maths that makes a robot move.","color":"robotics","id":"robotics","label":"Robotics \u0026 Embedded","lines":["Robotics \u0026","Embedded"]},{"blurb":"Guiding light on a chip and simulating physical systems numerically.","color":"photonics","id":"photonics","label":"Photonics \u0026 Modeling","lines":["Photonics \u0026","Modeling"]},{"blurb":"The software I spend my days in.","color":"tools","id":"tools","label":"Tools \u0026 Languages","lines":["Tools \u0026","Languages"]}],"items":{"adder":{"desc":"A transistor-level 8-bit signed ripple-carry adder with addition, subtraction, and overflow detection.","image":"/images/adder/8bitadderlayout.png","kind":"Project","title":"8-bit Ripple-Carry Adder","url":"/projects/8bitadder/"},"barrel_shifter":{"desc":"A transistor-level 8-bit logical left barrel shifter with shifts from 0 to 7 bits.","image":"/images/barrel-shifter/barrel-shifter-layout.png","kind":"Project","title":"8-bit Barrel Shifter","url":"/projects/8bitbarrelshifter/"},"columbia_ra":{"desc":"Metrics for ultrasound brain images and a bubble-tracking algorithm that maps brain vessels.","image":"/images/columbia.png","kind":"Experience","title":"Research Assistant @ Columbia University","url":"/experience/"},"drone_navigation":{"desc":"What if a drone could figure out where it is using nothing but its camera?","image":"/images/cover.jpg","kind":"Project","title":"GPS-Free Drone Navigation Using Computer Vision","url":"/projects/drone_imaging/"},"earlham_ra":{"desc":"A TensorFlow model to spot fish in underwater footage, and drone surveys of glaciers and coastal erosion in Iceland.","image":"/images/nationalgeographic.png","kind":"Experience","title":"Research Assistant @ Earlham College","url":"/experience/"},"fpga_piano":{"desc":"Designing a VHDL digital piano with note selection, clock division, and seven-segment display output.","image":"/images/fpga.jpg","kind":"Project","title":"FPGA Digital Piano","url":"/projects/digital_electronics_piano/"},"fsm_processor":{"desc":"A small Verilog processor that loads, moves, adds, and subtracts 8 bit values.","image":"/images/processorimage.jpg","kind":"Project","title":"A Simple Processor in Verilog","url":"/projects/fsmprocessor/"},"instruction_decoder":{"desc":"A pseudo-NMOS PLA instruction decoder, along with the latch, 3-to-1 multiplexer and bus driver needed to complete an 8-bit microcontroller core.","image":"/images/microcontroller/pla-layout.png","kind":"Project","title":"PLA Instruction Decoder","url":"/projects/instruction_decoder/"},"jumping_robot":{"desc":"Kinematics, dynamics and trajectory optimization for a robot leg that jumps over rough terrain.","image":"","kind":"Paper","title":"System analysis of a single-legged jumping robot","url":"/papers/JumpingRobot.pdf"},"microcontroller_core":{"desc":"Putting it all together: a complete 8-bit accumulator-based microcontroller core designed, laid out and verified at the transistor level in 65 nm.","image":"/images/microcontroller/core-layout.png","kind":"Project","title":"8-bit Microcontroller Core","url":"/projects/microcontroller_core/"},"palo_it":{"desc":"Mixture-of-experts routing in Mixtral, a local chatbot with MCP servers and a serverless RAG app on AWS.","image":"/images/PaloIt.jpg","kind":"Experience","title":"Machine Learning Engineer Intern @ Palo IT","url":"/experience/"},"pixel_readout":{"desc":"A pixel readout chip mixing both rolling and global shutter.","image":"/images/photopixel.jpg","kind":"Project","title":"Design and Characterization of a Pixel Readout Chip","url":"/projects/pixel_readout/"},"robotics_club":{"desc":"An autonomous Arduino robot in C, workshops, and the club's first line-following competition.","image":"/images/quakerrob.PNG","kind":"Experience","title":"Robotics Club President @ Earlham College","url":"/experience/"},"sign_language_robot":{"desc":"What if a robot could understand sign language and respond to it in real time?","image":"/images/robotsign.png","kind":"Project","title":"Sign Language Controlled Robot","url":"/projects/sign_language/"},"sram":{"desc":"A transistor-level 8x8 static RAM with a 3-to-8 decoder, precharge circuitry, differential sensing, and read/write drivers.","image":"/images/sram/array-layout.png","kind":"Project","title":"8x8 SRAM","url":"/projects/8x8sram/"},"stmicro":{"desc":"Mixed-signal sub-blocks for a global shutter pixel array, and silicon characterization in the cleanroom.","image":"/images/stimage.png","kind":"Experience","title":"Pixel Design \u0026 Characterization Intern @ STMicroelectronics","url":"/experience/"},"te_mux":{"desc":"Phase-matched slab waveguide couplers that send two optical modes down the same silicon guide.","image":"","kind":"Report","title":"Two-Channel TE Mode Multiplexer","url":"/papers/Design_of_a_Two_Channel_TE_Mode_MultiplexerUsing_Phase_Matched_Slab_Waveguide_Couplers%20%281%29.pdf"},"two_stage_ota":{"desc":"A low-power two-stage CMOS OTA in feedback, designed to buffer on-chip signals so they can be measured with an oscilloscope.","image":"/images/ota/ota-schematic.png","kind":"Project","title":"Two-Stage OTA: An Oscilloscope Driver Amplifier","url":"/projects/two_stage_ota/"}},"photo":"/images/photovassily.jpeg","skills":[{"cat":"analog","id":"ota-design","items":["two_stage_ota"],"label":"Op-amp / OTA design","note":"Splitting gain across two stages and balancing gain, bandwidth and power."},{"cat":"analog","id":"compensation","items":["two_stage_ota"],"label":"Frequency compensation","note":"Miller compensation and phase margin, so a feedback amplifier settles instead of ringing."},{"cat":"analog","id":"low-power","items":["two_stage_ota"],"label":"Low-power design","note":"Putting current only where it is needed. The OTA runs under 1 mW."},{"cat":"analog","id":"pvt","items":["two_stage_ota","bandgap"],"label":"PVT \u0026 Monte Carlo","note":"Checking that a design still works when supply, temperature and process drift."},{"cat":"analog","id":"voltage-reference","items":["bandgap"],"label":"Voltage references","note":"Cancelling PTAT and CTAT temperature slopes to get a steady 1.2 V."},{"cat":"analog","id":"image-sensors","items":["pixel_readout","stmicro"],"label":"Image sensor pixels","note":"4T and global shutter pixels, and the trade-offs between rolling and global readout."},{"cat":"analog","id":"adc-readout","items":["pixel_readout","stmicro"],"label":"ADC \u0026 readout chains","note":"Simulating the sampling stages, ADC and timing that turn pixel voltages into numbers."},{"cat":"analog","id":"silicon-characterization","items":["pixel_readout","stmicro"],"label":"Silicon characterization","note":"Cleanroom testing, dark current and quantum efficiency, all the way to a first image."},{"cat":"vlsi","id":"transistor-sizing","items":["adder","barrel_shifter","sram","instruction_decoder","microcontroller_core","stmicro"],"label":"Transistor-level design","note":"Sizing every transistor by hand to trade speed against area and power."},{"cat":"vlsi","id":"custom-layout","items":["adder","barrel_shifter","sram","instruction_decoder","microcontroller_core","bandgap"],"label":"Custom layout","note":"Drawing the physical layout, matching bit pitches so the blocks tile together."},{"cat":"vlsi","id":"drc-lvs","items":["adder","sram","microcontroller_core","bandgap"],"label":"DRC / LVS \u0026 extraction","note":"Making the layout follow the rules and match the schematic, then re-simulating with parasitics."},{"cat":"vlsi","id":"memory-design","items":["sram","microcontroller_core","stmicro"],"label":"SRAM \u0026 memory design","note":"Row decoders, precharge, sense amplifiers and read/write drivers around a memory array."},{"cat":"vlsi","id":"datapath","items":["adder","barrel_shifter","microcontroller_core","fsm_processor"],"label":"Arithmetic datapaths","note":"Adders, subtractors, shifters and the buses that connect them."},{"cat":"vlsi","id":"pla","items":["instruction_decoder","microcontroller_core"],"label":"PLA \u0026 logic minimization","note":"Minimizing control logic with Espresso and mapping it onto AND/OR planes."},{"cat":"vlsi","id":"logic-styles","items":["barrel_shifter","instruction_decoder","microcontroller_core"],"label":"Pass-transistor \u0026 pseudo-NMOS","note":"Picking a logic family beyond static CMOS when it saves area or delay."},{"cat":"vlsi","id":"timing","items":["adder","barrel_shifter","sram","instruction_decoder","microcontroller_core"],"label":"Critical-path \u0026 timing","note":"Finding the slowest path and pushing the maximum clock frequency up."},{"cat":"vlsi","id":"clocking","items":["sram","microcontroller_core"],"label":"Two-phase clocking","note":"Non-overlapping phi1/phi2 clocks to sequence latches, precharge and reads."},{"cat":"digital","id":"verilog","items":["fsm_processor"],"label":"Verilog","note":"Writing a small processor from registers, a bus, an ALU and a control FSM."},{"cat":"digital","id":"vhdl","items":["fpga_piano"],"label":"VHDL","note":"Note decoding, clock division and display scanning for a digital piano."},{"cat":"digital","id":"fpga","items":["fpga_piano"],"label":"FPGA design","note":"Taking a design from code to a working board with switches, buttons and a speaker."},{"cat":"digital","id":"fsm","items":["fsm_processor"],"label":"Finite state machines","note":"Idle, fetch, decode, execute, write. A checklist the hardware follows step by step."},{"cat":"digital","id":"computer-architecture","items":["fsm_processor","instruction_decoder","microcontroller_core"],"label":"Computer architecture","note":"Instruction sets, decoders and accumulator datapaths: how a CPU is put together."},{"cat":"digital","id":"verification","items":["fpga_piano","sram","instruction_decoder","stmicro"],"label":"Testbench verification","note":"Writing stimulus that covers corner cases before trusting a design."},{"cat":"ml","id":"computer-vision","items":["drone_navigation","sign_language_robot","earlham_ra"],"label":"Computer vision","note":"Getting useful information out of camera images, from drones to hand signs."},{"cat":"ml","id":"feature-matching","items":["drone_navigation"],"label":"Feature matching (SIFT / ORB)","note":"Matching keypoints between a drone frame and a satellite map, and finding where it breaks."},{"cat":"ml","id":"deep-learning","items":["sign_language_robot","earlham_ra"],"label":"Deep \u0026 transfer learning","note":"Fusing VGG16 and DenseNet201, and training detectors on real-world images."},{"cat":"ml","id":"image-processing","items":["drone_navigation","columbia_ra"],"label":"Image processing","note":"Blur, noise, resolution and the metrics to compare images objectively."},{"cat":"ml","id":"llm","items":["palo_it"],"label":"LLMs \u0026 RAG","note":"Mixture-of-experts routing, MCP servers and retrieval-augmented generation."},{"cat":"ml","id":"data-analysis","items":["drone_navigation","columbia_ra"],"label":"Data analysis \u0026 metrics","note":"Designing experiments and metrics, then letting the numbers decide."},{"cat":"robotics","id":"raspberry-pi","items":["sign_language_robot"],"label":"Raspberry Pi","note":"The robot's brain stem: camera capture, motors and Wi-Fi in one small board."},{"cat":"robotics","id":"arduino","items":["robotics_club"],"label":"Arduino \u0026 C","note":"Light and proximity sensors plus motor control for autonomous navigation."},{"cat":"robotics","id":"networking","items":["sign_language_robot"],"label":"Client-server networking","note":"A robot and a laptop talking over TCP/IP so the heavy model runs off-board."},{"cat":"robotics","id":"hmi","items":["sign_language_robot"],"label":"Human-machine interaction","note":"Controlling a robot with sign language instead of a remote."},{"cat":"robotics","id":"kinematics","items":["jumping_robot"],"label":"Kinematics \u0026 dynamics","note":"Inverse kinematics, Jacobians and joint torques for a jumping leg."},{"cat":"robotics","id":"trajectory-optimization","items":["jumping_robot"],"label":"Trajectory optimization","note":"Finding the joint trajectories that make the best possible jump."},{"cat":"robotics","id":"drones","items":["earlham_ra","drone_navigation"],"label":"Drones \u0026 aerial mapping","note":"Surveying glaciers and coastlines in Iceland, and localizing a drone without GPS."},{"cat":"photonics","id":"waveguides","items":["te_mux"],"label":"Waveguide design","note":"Sizing slab waveguides so that two optical modes can share one bus."},{"cat":"photonics","id":"coupled-mode","items":["te_mux"],"label":"Coupled-mode theory","note":"Phase matching and coupling lengths to move power from one guide to another."},{"cat":"photonics","id":"numerical-modeling","items":["te_mux","jumping_robot"],"label":"Numerical modeling","note":"Mode solvers and dynamic models when pen and paper are not enough."},{"cat":"tools","id":"cadence","items":["adder","barrel_shifter","sram","instruction_decoder","microcontroller_core","two_stage_ota","bandgap","stmicro"],"label":"Cadence Virtuoso","note":"Schematics, layout and verification for almost every chip project here."},{"cat":"tools","id":"spectre","items":["two_stage_ota","bandgap","stmicro"],"label":"Spectre","note":"Transient, AC and corner simulations for analog and mixed-signal blocks."},{"cat":"tools","id":"eldo","items":["stmicro"],"label":"Eldo","note":"Full-system mixed-signal simulations of the pixel readout chain."},{"cat":"tools","id":"python","items":["drone_navigation","earlham_ra"],"label":"Python","note":"My default for anything with data, images or models."},{"cat":"tools","id":"opencv","items":["drone_navigation"],"label":"OpenCV","note":"Keypoints, descriptors, matching and homographies."},{"cat":"tools","id":"tensorflow","items":["earlham_ra"],"label":"TensorFlow","note":"Training a computer vision model on underwater imagery."},{"cat":"tools","id":"vivado","items":["fpga_piano"],"label":"Vivado","note":"Behavioral simulation and synthesis for FPGA designs."},{"cat":"tools","id":"aws","items":["palo_it"],"label":"AWS","note":"Serverless RAG with Lambda and API Gateway."},{"cat":"tools","id":"git","items":["drone_navigation","sign_language_robot"],"label":"Git \u0026 GitHub","note":"Every software project here lives in a repository."}]};</script>
+<script src="/js/skills-graph.min.65b32d77cf2d2af159123eb7b6bac8090560674737f87c6b1638fc8adfd4c87f.js" integrity="sha256-ZbMtd88tKvFZEj63trrICQVgZ0c3&#43;HxrFjj8it/UyH8=" defer></script>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="http://localhost:1313/">Vassily Lombard</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a><a class="site-back-link" href="/" aria-label="Go back to the previous page" hidden>
+  <span aria-hidden="true">&larr;</span>
+  <span>Back</span>
+</a>
+<script>
+  (() => {
+    const backLink = document.querySelector(".site-back-link");
+    if (!backLink) return;
+
+    const currentUrl = new URL(window.location.href);
+    const referrerUrl = document.referrer
+      ? new URL(document.referrer, currentUrl)
+      : null;
+
+    if (referrerUrl && referrerUrl.origin === currentUrl.origin) {
+      backLink.href = referrerUrl.href;
+    } else {
+      const basePath = new URL("\/", currentUrl).pathname;
+      const relativePath = currentUrl.pathname.startsWith(basePath)
+        ? currentUrl.pathname.slice(basePath.length)
+        : currentUrl.pathname.replace(/^\/+/, "");
+      if (!relativePath) {
+        backLink.hidden = true;
+        return;
+      }
+
+      const pathParts = relativePath.split("/").filter(Boolean);
+      if (pathParts[pathParts.length - 1] === "index.html") pathParts.pop();
+      pathParts.pop();
+
+      backLink.href = new URL(
+        `${basePath}${pathParts.length ? `${pathParts.join("/")}/` : ""}`,
+        currentUrl.origin,
+      ).href;
+    }
+
+    backLink.hidden = false;
+  })();
+</script>
+
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

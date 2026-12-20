@@ -1,0 +1,356 @@
+# Data for the /skills/ page (layouts/_default/skills.html + assets/js/skills-graph.js).
+#
+# - categories: the coloured hubs of the web. `color` picks a CSS variable (--sk-<color>)
+#   defined in assets/css/extended/skills.css. `lines` is how the name wraps inside the circle.
+# - items: the evidence a skill links to. `project:` points at a file in content/projects/
+#   (title, description, cover image and URL are read from that page; a draft or missing page
+#   is simply skipped). Anything else (experiences, reports) is described inline.
+# - skills: each one belongs to a category and lists the items that demonstrate it.
+#   The circle size grows with the number of items.
+
+categories:
+  - id: analog
+    label: Analog & Mixed-Signal
+    lines: ["Analog &", "Mixed-Signal"]
+    color: analog
+    blurb: Amplifiers, references and pixel readout, where every microvolt and microamp counts.
+  - id: vlsi
+    label: Digital VLSI
+    lines: ["Digital", "VLSI"]
+    color: vlsi
+    blurb: Building digital blocks transistor by transistor, all the way to a full microcontroller core.
+  - id: digital
+    label: Digital Design & Architecture
+    lines: ["Digital", "Design"]
+    color: digital
+    blurb: Describing hardware in Verilog and VHDL, and thinking about how a processor is organised.
+  - id: ml
+    label: Vision & Machine Learning
+    lines: ["Vision &", "ML"]
+    color: ml
+    blurb: Teaching computers to see and to reason about images, from classical features to deep networks.
+  - id: robotics
+    label: Robotics & Embedded
+    lines: ["Robotics &", "Embedded"]
+    color: robotics
+    blurb: Small computers, sensors and motors, and the maths that makes a robot move.
+  - id: photonics
+    label: Photonics & Modeling
+    lines: ["Photonics &", "Modeling"]
+    color: photonics
+    blurb: Guiding light on a chip and simulating physical systems numerically.
+  - id: tools
+    label: Tools & Languages
+    lines: ["Tools &", "Languages"]
+    color: tools
+    blurb: The software I spend my days in.
+
+items:
+  microcontroller_core: { project: microcontroller_core }
+  instruction_decoder: { project: instruction_decoder }
+  sram: { project: 8x8sram }
+  barrel_shifter: { project: 8bitbarrelshifter }
+  adder: { project: 8bitadder }
+  two_stage_ota: { project: two_stage_ota }
+  bandgap: { project: Bandgap_voltage_reference }
+  pixel_readout: { project: Pixel_readout }
+  fsm_processor: { project: fsmprocessor }
+  fpga_piano: { project: Digital_electronics_piano }
+  drone_navigation: { project: Drone_imaging }
+  sign_language_robot: { project: Sign_Language }
+
+  stmicro:
+    kind: Experience
+    title: Pixel Design & Characterization Intern @ STMicroelectronics
+    desc: Mixed-signal sub-blocks for a global shutter pixel array, and silicon characterization in the cleanroom.
+    url: /experience/
+    image: /images/stimage.png
+  columbia_ra:
+    kind: Experience
+    title: Research Assistant @ Columbia University
+    desc: Metrics for ultrasound brain images and a bubble-tracking algorithm that maps brain vessels.
+    url: /experience/
+    image: /images/columbia.png
+  palo_it:
+    kind: Experience
+    title: Machine Learning Engineer Intern @ Palo IT
+    desc: Mixture-of-experts routing in Mixtral, a local chatbot with MCP servers and a serverless RAG app on AWS.
+    url: /experience/
+    image: /images/PaloIt.jpg
+  earlham_ra:
+    kind: Experience
+    title: Research Assistant @ Earlham College
+    desc: A TensorFlow model to spot fish in underwater footage, and drone surveys of glaciers and coastal erosion in Iceland.
+    url: /experience/
+    image: /images/nationalgeographic.png
+  robotics_club:
+    kind: Experience
+    title: Robotics Club President @ Earlham College
+    desc: An autonomous Arduino robot in C, workshops, and the club's first line-following competition.
+    url: /experience/
+    image: /images/quakerrob.PNG
+  jumping_robot:
+    kind: Paper
+    title: System analysis of a single-legged jumping robot
+    desc: Kinematics, dynamics and trajectory optimization for a robot leg that jumps over rough terrain.
+    url: /papers/JumpingRobot.pdf
+  te_mux:
+    kind: Report
+    title: Two-Channel TE Mode Multiplexer
+    desc: Phase-matched slab waveguide couplers that send two optical modes down the same silicon guide.
+    url: /papers/Design_of_a_Two_Channel_TE_Mode_MultiplexerUsing_Phase_Matched_Slab_Waveguide_Couplers%20%281%29.pdf
+
+skills:
+  # Analog & Mixed-Signal
+  - id: ota-design
+    label: Op-amp / OTA design
+    cat: analog
+    note: Splitting gain across two stages and balancing gain, bandwidth and power.
+    items: [two_stage_ota]
+  - id: compensation
+    label: Frequency compensation
+    cat: analog
+    note: Miller compensation and phase margin, so a feedback amplifier settles instead of ringing.
+    items: [two_stage_ota]
+  - id: low-power
+    label: Low-power design
+    cat: analog
+    note: Putting current only where it is needed. The OTA runs under 1 mW.
+    items: [two_stage_ota]
+  - id: pvt
+    label: PVT & Monte Carlo
+    cat: analog
+    note: Checking that a design still works when supply, temperature and process drift.
+    items: [two_stage_ota, bandgap]
+  - id: voltage-reference
+    label: Voltage references
+    cat: analog
+    note: Cancelling PTAT and CTAT temperature slopes to get a steady 1.2 V.
+    items: [bandgap]
+  - id: image-sensors
+    label: Image sensor pixels
+    cat: analog
+    note: 4T and global shutter pixels, and the trade-offs between rolling and global readout.
+    items: [pixel_readout, stmicro]
+  - id: adc-readout
+    label: ADC & readout chains
+    cat: analog
+    note: Simulating the sampling stages, ADC and timing that turn pixel voltages into numbers.
+    items: [pixel_readout, stmicro]
+  - id: silicon-characterization
+    label: Silicon characterization
+    cat: analog
+    note: Cleanroom testing, dark current and quantum efficiency, all the way to a first image.
+    items: [pixel_readout, stmicro]
+
+  # Digital VLSI
+  - id: transistor-sizing
+    label: Transistor-level design
+    cat: vlsi
+    note: Sizing every transistor by hand to trade speed against area and power.
+    items: [adder, barrel_shifter, sram, instruction_decoder, microcontroller_core, stmicro]
+  - id: custom-layout
+    label: Custom layout
+    cat: vlsi
+    note: Drawing the physical layout, matching bit pitches so the blocks tile together.
+    items: [adder, barrel_shifter, sram, instruction_decoder, microcontroller_core, bandgap]
+  - id: drc-lvs
+    label: DRC / LVS & extraction
+    cat: vlsi
+    note: Making the layout follow the rules and match the schematic, then re-simulating with parasitics.
+    items: [adder, sram, microcontroller_core, bandgap]
+  - id: memory-design
+    label: SRAM & memory design
+    cat: vlsi
+    note: Row decoders, precharge, sense amplifiers and read/write drivers around a memory array.
+    items: [sram, microcontroller_core, stmicro]
+  - id: datapath
+    label: Arithmetic datapaths
+    cat: vlsi
+    note: Adders, subtractors, shifters and the buses that connect them.
+    items: [adder, barrel_shifter, microcontroller_core, fsm_processor]
+  - id: pla
+    label: PLA & logic minimization
+    cat: vlsi
+    note: Minimizing control logic with Espresso and mapping it onto AND/OR planes.
+    items: [instruction_decoder, microcontroller_core]
+  - id: logic-styles
+    label: Pass-transistor & pseudo-NMOS
+    cat: vlsi
+    note: Picking a logic family beyond static CMOS when it saves area or delay.
+    items: [barrel_shifter, instruction_decoder, microcontroller_core]
+  - id: timing
+    label: Critical-path & timing
+    cat: vlsi
+    note: Finding the slowest path and pushing the maximum clock frequency up.
+    items: [adder, barrel_shifter, sram, instruction_decoder, microcontroller_core]
+  - id: clocking
+    label: Two-phase clocking
+    cat: vlsi
+    note: Non-overlapping phi1/phi2 clocks to sequence latches, precharge and reads.
+    items: [sram, microcontroller_core]
+
+  # Digital design & architecture
+  - id: verilog
+    label: Verilog
+    cat: digital
+    note: Writing a small processor from registers, a bus, an ALU and a control FSM.
+    items: [fsm_processor]
+  - id: vhdl
+    label: VHDL
+    cat: digital
+    note: Note decoding, clock division and display scanning for a digital piano.
+    items: [fpga_piano]
+  - id: fpga
+    label: FPGA design
+    cat: digital
+    note: Taking a design from code to a working board with switches, buttons and a speaker.
+    items: [fpga_piano]
+  - id: fsm
+    label: Finite state machines
+    cat: digital
+    note: Idle, fetch, decode, execute, write. A checklist the hardware follows step by step.
+    items: [fsm_processor]
+  - id: computer-architecture
+    label: Computer architecture
+    cat: digital
+    note: "Instruction sets, decoders and accumulator datapaths: how a CPU is put together."
+    items: [fsm_processor, instruction_decoder, microcontroller_core]
+  - id: verification
+    label: Testbench verification
+    cat: digital
+    note: Writing stimulus that covers corner cases before trusting a design.
+    items: [fpga_piano, sram, instruction_decoder, stmicro]
+
+  # Vision & ML
+  - id: computer-vision
+    label: Computer vision
+    cat: ml
+    note: Getting useful information out of camera images, from drones to hand signs.
+    items: [drone_navigation, sign_language_robot, earlham_ra]
+  - id: feature-matching
+    label: Feature matching (SIFT / ORB)
+    cat: ml
+    note: Matching keypoints between a drone frame and a satellite map, and finding where it breaks.
+    items: [drone_navigation]
+  - id: deep-learning
+    label: Deep & transfer learning
+    cat: ml
+    note: Fusing VGG16 and DenseNet201, and training detectors on real-world images.
+    items: [sign_language_robot, earlham_ra]
+  - id: image-processing
+    label: Image processing
+    cat: ml
+    note: Blur, noise, resolution and the metrics to compare images objectively.
+    items: [drone_navigation, columbia_ra]
+  - id: llm
+    label: LLMs & RAG
+    cat: ml
+    note: Mixture-of-experts routing, MCP servers and retrieval-augmented generation.
+    items: [palo_it]
+  - id: data-analysis
+    label: Data analysis & metrics
+    cat: ml
+    note: Designing experiments and metrics, then letting the numbers decide.
+    items: [drone_navigation, columbia_ra]
+
+  # Robotics & embedded
+  - id: raspberry-pi
+    label: Raspberry Pi
+    cat: robotics
+    note: "The robot's brain stem: camera capture, motors and Wi-Fi in one small board."
+    items: [sign_language_robot]
+  - id: arduino
+    label: Arduino & C
+    cat: robotics
+    note: Light and proximity sensors plus motor control for autonomous navigation.
+    items: [robotics_club]
+  - id: networking
+    label: Client-server networking
+    cat: robotics
+    note: A robot and a laptop talking over TCP/IP so the heavy model runs off-board.
+    items: [sign_language_robot]
+  - id: hmi
+    label: Human-machine interaction
+    cat: robotics
+    note: Controlling a robot with sign language instead of a remote.
+    items: [sign_language_robot]
+  - id: kinematics
+    label: Kinematics & dynamics
+    cat: robotics
+    note: Inverse kinematics, Jacobians and joint torques for a jumping leg.
+    items: [jumping_robot]
+  - id: trajectory-optimization
+    label: Trajectory optimization
+    cat: robotics
+    note: Finding the joint trajectories that make the best possible jump.
+    items: [jumping_robot]
+  - id: drones
+    label: Drones & aerial mapping
+    cat: robotics
+    note: Surveying glaciers and coastlines in Iceland, and localizing a drone without GPS.
+    items: [earlham_ra, drone_navigation]
+
+  # Photonics & modeling
+  - id: waveguides
+    label: Waveguide design
+    cat: photonics
+    note: Sizing slab waveguides so that two optical modes can share one bus.
+    items: [te_mux]
+  - id: coupled-mode
+    label: Coupled-mode theory
+    cat: photonics
+    note: Phase matching and coupling lengths to move power from one guide to another.
+    items: [te_mux]
+  - id: numerical-modeling
+    label: Numerical modeling
+    cat: photonics
+    note: Mode solvers and dynamic models when pen and paper are not enough.
+    items: [te_mux, jumping_robot]
+
+  # Tools & languages
+  - id: cadence
+    label: Cadence Virtuoso
+    cat: tools
+    note: Schematics, layout and verification for almost every chip project here.
+    items: [adder, barrel_shifter, sram, instruction_decoder, microcontroller_core, two_stage_ota, bandgap, stmicro]
+  - id: spectre
+    label: Spectre
+    cat: tools
+    note: Transient, AC and corner simulations for analog and mixed-signal blocks.
+    items: [two_stage_ota, bandgap, stmicro]
+  - id: eldo
+    label: Eldo
+    cat: tools
+    note: Full-system mixed-signal simulations of the pixel readout chain.
+    items: [stmicro]
+  - id: python
+    label: Python
+    cat: tools
+    note: My default for anything with data, images or models.
+    items: [drone_navigation, earlham_ra]
+  - id: opencv
+    label: OpenCV
+    cat: tools
+    note: Keypoints, descriptors, matching and homographies.
+    items: [drone_navigation]
+  - id: tensorflow
+    label: TensorFlow
+    cat: tools
+    note: Training a computer vision model on underwater imagery.
+    items: [earlham_ra]
+  - id: vivado
+    label: Vivado
+    cat: tools
+    note: Behavioral simulation and synthesis for FPGA designs.
+    items: [fpga_piano]
+  - id: aws
+    label: AWS
+    cat: tools
+    note: Serverless RAG with Lambda and API Gateway.
+    items: [palo_it]
+  - id: git
+    label: Git & GitHub
+    cat: tools
+    note: Every software project here lives in a repository.
+    items: [drone_navigation, sign_language_robot]

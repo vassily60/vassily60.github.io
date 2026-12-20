@@ -1,0 +1,308 @@
+{
+  ".github/workflows/deploy.yml": {
+    "mtime": 1779311907.119421,
+    "seen": 1797740155.1191926,
+    "ast_hash": "a16f1282e2a6363c5c14511387d1a034",
+    "semantic_hash": "a16f1282e2a6363c5c14511387d1a034"
+  },
+  "assets/css/extended/custom-home.css": {
+    "mtime": 1797711757.5283003,
+    "seen": 1797740155.1192074,
+    "ast_hash": "a832865ee874cff9191fcb2240b92c2b",
+    "semantic_hash": "a832865ee874cff9191fcb2240b92c2b"
+  },
+  "BLOG_SPEC.md": {
+    "mtime": 1779288640.374872,
+    "seen": 1797740155.119214,
+    "ast_hash": "b70124107ef983ba8c34ee54baf05d5f",
+    "semantic_hash": "b70124107ef983ba8c34ee54baf05d5f"
+  },
+  "CLAUDE.md": {
+    "mtime": 1797709566.2217355,
+    "seen": 1797740155.1192179,
+    "ast_hash": "0b9a77083c8ca05da5b9d5bc4714d103",
+    "semantic_hash": "0b9a77083c8ca05da5b9d5bc4714d103"
+  },
+  "archetypes/default.md": {
+    "mtime": 1779288126.6559103,
+    "seen": 1797740155.1192214,
+    "ast_hash": "89064672db31fdc98e72345241a0919f",
+    "semantic_hash": "89064672db31fdc98e72345241a0919f"
+  },
+  "content/about.md": {
+    "mtime": 1796606700.8686874,
+    "seen": 1797740155.1192245,
+    "ast_hash": "32fb85251d6804de4d9783b7950db41b",
+    "semantic_hash": "32fb85251d6804de4d9783b7950db41b"
+  },
+  "content/experience.md": {
+    "mtime": 1795546968.7393086,
+    "seen": 1797740155.119228,
+    "ast_hash": "83da98c53cb9020a717058ddef0554d5",
+    "semantic_hash": "83da98c53cb9020a717058ddef0554d5"
+  },
+  "content/papers.md": {
+    "mtime": 1797712127.1147454,
+    "seen": 1797740155.1192307,
+    "ast_hash": "dcbb05f1956b20dbe6563931541ad337",
+    "semantic_hash": "dcbb05f1956b20dbe6563931541ad337"
+  },
+  "content/posts/_index.md": {
+    "mtime": 1782474074.5939662,
+    "seen": 1797740155.1192334,
+    "ast_hash": "65b9decbb1421ffb3adf5e2f8c16f9f9",
+    "semantic_hash": "65b9decbb1421ffb3adf5e2f8c16f9f9"
+  },
+  "content/posts/first_post.md": {
+    "mtime": 1782324695.4695282,
+    "seen": 1797740155.119236,
+    "ast_hash": "70a36f9876943bbee106600177469230",
+    "semantic_hash": "70a36f9876943bbee106600177469230"
+  },
+  "content/projects/8bitadder.md": {
+    "mtime": 1794509610.382931,
+    "seen": 1797740155.1192386,
+    "ast_hash": "99efde55d435aeac6eceed6e10f5b731",
+    "semantic_hash": "99efde55d435aeac6eceed6e10f5b731"
+  },
+  "content/projects/8bitbarrelshifter.md": {
+    "mtime": 1796591828.5412083,
+    "seen": 1797740155.119242,
+    "ast_hash": "aff689a8834d6ef8e3669a76879f6207",
+    "semantic_hash": "aff689a8834d6ef8e3669a76879f6207"
+  },
+  "content/projects/8x8sram.md": {
+    "mtime": 1796606507.6153932,
+    "seen": 1797740155.1192448,
+    "ast_hash": "5301ba1ea4925d7bcedb7d5baa592839",
+    "semantic_hash": "5301ba1ea4925d7bcedb7d5baa592839"
+  },
+  "content/projects/Bandgap_voltage_reference.md": {
+    "mtime": 1795142549.5510259,
+    "seen": 1797740155.1192477,
+    "ast_hash": "663edb5ba183648f9099064cb4d46b95",
+    "semantic_hash": "663edb5ba183648f9099064cb4d46b95"
+  },
+  "content/projects/Digital_electronics_piano.md": {
+    "mtime": 1794760615.9955907,
+    "seen": 1797740155.1192505,
+    "ast_hash": "9271e39594b7fb54a236a8bdc6f8874a",
+    "semantic_hash": "9271e39594b7fb54a236a8bdc6f8874a"
+  },
+  "content/projects/Drone_imaging.md": {
+    "mtime": 1794760609.5949805,
+    "seen": 1797740155.1192532,
+    "ast_hash": "90d2c3edc771f65f3f66aa6b6dee69a1",
+    "semantic_hash": "90d2c3edc771f65f3f66aa6b6dee69a1"
+  },
+  "content/projects/Pixel_readout.md": {
+    "mtime": 1795143741.5055487,
+    "seen": 1797740155.119256,
+    "ast_hash": "5cd3d2009cb8c0a3e6e5e2e10d86af95",
+    "semantic_hash": "5cd3d2009cb8c0a3e6e5e2e10d86af95"
+  },
+  "content/projects/Sign_Language.md": {
+    "mtime": 1794760618.9942427,
+    "seen": 1797740155.1192586,
+    "ast_hash": "36d2dadf63a2191c027be35a5962b07e",
+    "semantic_hash": "36d2dadf63a2191c027be35a5962b07e"
+  },
+  "content/projects/_index.md": {
+    "mtime": 1779720055.3233643,
+    "seen": 1797740155.1192613,
+    "ast_hash": "a542e1c2f7aeb9c08242671693b20c25",
+    "semantic_hash": "a542e1c2f7aeb9c08242671693b20c25"
+  },
+  "content/projects/fsmprocessor.md": {
+    "mtime": 1794761804.4269392,
+    "seen": 1797740155.119264,
+    "ast_hash": "f5b9d3b98f846c63903d19def29fdefd",
+    "semantic_hash": "f5b9d3b98f846c63903d19def29fdefd"
+  },
+  "content/projects/instruction_decoder.md": {
+    "mtime": 1797710462.6564062,
+    "seen": 1797740155.1192667,
+    "ast_hash": "081c2167b164d355f3c4d36dbf58119c",
+    "semantic_hash": "081c2167b164d355f3c4d36dbf58119c"
+  },
+  "content/projects/microcontroller_core.md": {
+    "mtime": 1797710496.4981258,
+    "seen": 1797740155.1192696,
+    "ast_hash": "7e4b3412408867fb1df428d4f8b783db",
+    "semantic_hash": "7e4b3412408867fb1df428d4f8b783db"
+  },
+  "content/projects/two_stage_ota.md": {
+    "mtime": 1797711098.8250818,
+    "seen": 1797740155.119282,
+    "ast_hash": "5bc43ef654309f54af13078d278d0b47",
+    "semantic_hash": "5bc43ef654309f54af13078d278d0b47"
+  },
+  "content/readings/Lerougeetnoir.md": {
+    "mtime": 1792617157.733962,
+    "seen": 1797740155.1192846,
+    "ast_hash": "d3410f1752db34998c205ae2d41d55aa",
+    "semantic_hash": "d3410f1752db34998c205ae2d41d55aa"
+  },
+  "content/readings/Nausea.md": {
+    "mtime": 1782458953.5348718,
+    "seen": 1797740155.1192875,
+    "ast_hash": "a083f1c7a153854cf6789532ad192441",
+    "semantic_hash": "a083f1c7a153854cf6789532ad192441"
+  },
+  "content/readings/_index.md": {
+    "mtime": 1779723764.4553826,
+    "seen": 1797740155.1192904,
+    "ast_hash": "99cdf3d9bbc449117e0ff5545b9fc667",
+    "semantic_hash": "99cdf3d9bbc449117e0ff5545b9fc667"
+  },
+  "content/readings/descartes.md": {
+    "mtime": 1792617157.6860812,
+    "seen": 1797740155.1192935,
+    "ast_hash": "0de711f5bdbb3d6c622365d4eed547d5",
+    "semantic_hash": "0de711f5bdbb3d6c622365d4eed547d5"
+  },
+  "content/readings/spqr.md": {
+    "mtime": 1792617157.7262726,
+    "seen": 1797740155.119296,
+    "ast_hash": "a5366ebb503e187d335269e44fc6f2ca",
+    "semantic_hash": "a5366ebb503e187d335269e44fc6f2ca"
+  },
+  "content/search.md": {
+    "mtime": 1779289408.4005053,
+    "seen": 1797740155.119299,
+    "ast_hash": "b8bcc11b72aa1d39be560765549081a1",
+    "semantic_hash": "b8bcc11b72aa1d39be560765549081a1"
+  },
+  "layouts/_default/list.html": {
+    "mtime": 1789528746.6896317,
+    "seen": 1797740155.1193013,
+    "ast_hash": "b80839d1a13d76b1b0d0c4ea730d790f",
+    "semantic_hash": "b80839d1a13d76b1b0d0c4ea730d790f"
+  },
+  "layouts/partials/extend_footer.html": {
+    "mtime": 1794843468.385877,
+    "seen": 1797740155.1193042,
+    "ast_hash": "a4561d5da7fc00bc5ae0e0d63032936c",
+    "semantic_hash": "a4561d5da7fc00bc5ae0e0d63032936c"
+  },
+  "layouts/partials/extend_head.html": {
+    "mtime": 1796606269.7560291,
+    "seen": 1797740155.1193068,
+    "ast_hash": "340e40acede3147dfb9b4c6b8585b24b",
+    "semantic_hash": "340e40acede3147dfb9b4c6b8585b24b"
+  },
+  "layouts/partials/home_info.html": {
+    "mtime": 1797117876.8997948,
+    "seen": 1797740155.1193094,
+    "ast_hash": "0bf51bc3b110b94db3e2ff8828e823ff",
+    "semantic_hash": "0bf51bc3b110b94db3e2ff8828e823ff"
+  },
+  "layouts/partials/templates/schema_json.html": {
+    "mtime": 1779293814.1324227,
+    "seen": 1797740155.1193118,
+    "ast_hash": "c5e640b2276d7d4490a34e7e1b7d1e7e",
+    "semantic_hash": "c5e640b2276d7d4490a34e7e1b7d1e7e"
+  },
+  "hugo.toml": {
+    "mtime": 1797711757.3619664,
+    "seen": 1797740155.1193147,
+    "ast_hash": "2a874032fc3e1964972fdc2b6b723609",
+    "semantic_hash": "2a874032fc3e1964972fdc2b6b723609"
+  },
+  "static/papers/Analog Project Final Report.pdf": {
+    "mtime": 1797304704.875448,
+    "seen": 1797740155.1193175,
+    "ast_hash": "a11c11c9db73cf6604852a35a094e1c4",
+    "semantic_hash": "a11c11c9db73cf6604852a35a094e1c4"
+  },
+  "static/papers/Design_of_a_Two_Channel_TE_Mode_MultiplexerUsing_Phase_Matched_Slab_Waveguide_Couplers (1).pdf": {
+    "mtime": 1797618204.6552076,
+    "seen": 1797740155.1193202,
+    "ast_hash": "cafda9910553f07620152b7aea66f33c",
+    "semantic_hash": "cafda9910553f07620152b7aea66f33c"
+  },
+  "static/papers/DigitalElectronics.pdf": {
+    "mtime": 1792604921.8214324,
+    "seen": 1797740155.1193235,
+    "ast_hash": "d5cbfead9b89bc6eefbc35b1c3e4d209",
+    "semantic_hash": "d5cbfead9b89bc6eefbc35b1c3e4d209"
+  },
+  "static/papers/JumpingRobot.pdf": {
+    "mtime": 1795483587.0890393,
+    "seen": 1797740155.119326,
+    "ast_hash": "64b90522acba0f257bf8d6cadea6dc47",
+    "semantic_hash": "64b90522acba0f257bf8d6cadea6dc47"
+  },
+  "static/papers/PS6 VLSI .pdf": {
+    "mtime": 1794445798.741731,
+    "seen": 1797740155.119329,
+    "ast_hash": "b6480aacbc1ab8f627c4d9da3a1e12b8",
+    "semantic_hash": "b6480aacbc1ab8f627c4d9da3a1e12b8"
+  },
+  "static/papers/PS7_VLSI.pdf": {
+    "mtime": 1796591530.0428116,
+    "seen": 1797740155.119332,
+    "ast_hash": "7915eba44d153d008ebed496ad0884c9",
+    "semantic_hash": "7915eba44d153d008ebed496ad0884c9"
+  },
+  "static/papers/PS8_VLSI (1).pdf": {
+    "mtime": 1796605434.890304,
+    "seen": 1797740155.119335,
+    "ast_hash": "11b4c6104a2da9492151cd9991950e26",
+    "semantic_hash": "11b4c6104a2da9492151cd9991950e26"
+  },
+  "static/papers/PS9 VLSI Instruction Decoder (1).pdf": {
+    "mtime": 1797308881.2193992,
+    "seen": 1797740155.1193378,
+    "ast_hash": "74e7c8bf125bf1d2dc5a6a034c75b7bd",
+    "semantic_hash": "74e7c8bf125bf1d2dc5a6a034c75b7bd"
+  },
+  "static/papers/Rapid_Prototyping_of_Laser-Induced_Graphene_Sensors_With_Open-Source_Silicon_Paving_the_Way_for_Low-Cost_and_Robust_Flexible_Wearable_Sensing.pdf": {
+    "mtime": 1782321287.2570214,
+    "seen": 1797740155.1193414,
+    "ast_hash": "1b82ee76a6a1e10b5819bf0c92528445",
+    "semantic_hash": "1b82ee76a6a1e10b5819bf0c92528445"
+  },
+  "static/papers/VassilyLombard_Resume_0914.pdf": {
+    "mtime": 1790306832.3472517,
+    "seen": 1797740155.1193442,
+    "ast_hash": "325916cbf0d30a0df988321bb3a2d169",
+    "semantic_hash": "325916cbf0d30a0df988321bb3a2d169"
+  },
+  "static/papers/Vassily_Lombard_Resume_1911.pdf": {
+    "mtime": 1795141888.107076,
+    "seen": 1797740155.1193466,
+    "ast_hash": "03f05a774e649c3b1610c66fdcd63267",
+    "semantic_hash": "03f05a774e649c3b1610c66fdcd63267"
+  },
+  "static/papers/drone-satellite-project.pdf": {
+    "mtime": 1778801181.0265653,
+    "seen": 1797740155.1193495,
+    "ast_hash": "2acfb392915aa78787008745dece9ed1",
+    "semantic_hash": "2acfb392915aa78787008745dece9ed1"
+  },
+  "static/papers/drone-satellite-slides.pdf": {
+    "mtime": 1779620968.1704786,
+    "seen": 1797740155.1193523,
+    "ast_hash": "c45df52f6a355a6a0b47ee3a597747f3",
+    "semantic_hash": "c45df52f6a355a6a0b47ee3a597747f3"
+  },
+  "static/papers/resumeVassilyupdated.pdf": {
+    "mtime": 1782552937.9930794,
+    "seen": 1797740155.1193552,
+    "ast_hash": "1bc06246e7e7e5a69ff54132d7b432bb",
+    "semantic_hash": "1bc06246e7e7e5a69ff54132d7b432bb"
+  },
+  "static/papers/sign-language-project.pdf": {
+    "mtime": 1779717850.4636333,
+    "seen": 1797740155.119358,
+    "ast_hash": "528859ed090e081f226d706e976a4c92",
+    "semantic_hash": "528859ed090e081f226d706e976a4c92"
+  },
+  "static/papers/sign-language-slides.pdf": {
+    "mtime": 1779719457.7750635,
+    "seen": 1797740155.1193604,
+    "ast_hash": "032b34ef1713106d5f340056b72abb93",
+    "semantic_hash": "032b34ef1713106d5f340056b72abb93"
+  }
+}
