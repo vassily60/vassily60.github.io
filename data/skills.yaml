@@ -58,6 +58,7 @@ items:
   fpga_piano: { project: Digital_electronics_piano }
   drone_navigation: { project: Drone_imaging }
   sign_language_robot: { project: Sign_Language }
+  fir_filter: { project: fir_filter_core }
 
   stmicro:
     kind: Experience
@@ -168,7 +169,7 @@ skills:
     label: Arithmetic datapaths
     cat: vlsi
     note: Adders, subtractors, shifters and the buses that connect them.
-    items: [adder, barrel_shifter, microcontroller_core, fsm_processor]
+    items: [adder, barrel_shifter, microcontroller_core, fsm_processor, fir_filter]
   - id: pla
     label: PLA & logic minimization
     cat: vlsi
@@ -183,7 +184,7 @@ skills:
     label: Critical-path & timing
     cat: vlsi
     note: Finding the slowest path and pushing the maximum clock frequency up.
-    items: [adder, barrel_shifter, sram, instruction_decoder, microcontroller_core]
+    items: [adder, barrel_shifter, sram, instruction_decoder, microcontroller_core, fir_filter]
   - id: clocking
     label: Two-phase clocking
     cat: vlsi
@@ -194,8 +195,8 @@ skills:
   - id: verilog
     label: Verilog
     cat: digital
-    note: Writing a small processor from registers, a bus, an ALU and a control FSM.
-    items: [fsm_processor]
+    note: From a small processor to a 16-lane filter core, described in RTL and synthesized.
+    items: [fsm_processor, fir_filter]
   - id: vhdl
     label: VHDL
     cat: digital
@@ -210,7 +211,7 @@ skills:
     label: Finite state machines
     cat: digital
     note: Idle, fetch, decode, execute, write. A checklist the hardware follows step by step.
-    items: [fsm_processor]
+    items: [fsm_processor, fir_filter]
   - id: computer-architecture
     label: Computer architecture
     cat: digital
@@ -220,7 +221,32 @@ skills:
     label: Testbench verification
     cat: digital
     note: Writing stimulus that covers corner cases before trusting a design.
-    items: [fpga_piano, sram, instruction_decoder, stmicro]
+    items: [fpga_piano, sram, instruction_decoder, fir_filter, stmicro]
+  - id: pipelining
+    label: Pipelining & parallelism
+    cat: digital
+    note: Splitting work across parallel lanes and pipeline stages to hit a clock target.
+    items: [fir_filter]
+  - id: carry-save
+    label: Carry-save arithmetic
+    cat: digital
+    note: Multipliers, accumulators and adder trees that never wait for a carry.
+    items: [fir_filter]
+  - id: cdc
+    label: Clock domain crossing
+    cat: digital
+    note: Moving data safely between two unrelated clocks with a toggle synchronizer.
+    items: [fir_filter]
+  - id: dsp-hardware
+    label: DSP hardware & fixed-point
+    cat: digital
+    note: Turning a filter equation into hardware, with fixed-point formats, rounding and saturation.
+    items: [fir_filter]
+  - id: synthesis-sta
+    label: Logic synthesis & STA
+    cat: digital
+    note: From RTL to a gate-level netlist, then timing, power and area sign-off.
+    items: [fir_filter]
 
   # Vision & ML
   - id: computer-vision
@@ -344,6 +370,11 @@ skills:
     cat: tools
     note: Behavioral simulation and synthesis for FPGA designs.
     items: [fpga_piano]
+  - id: synopsys
+    label: Design Compiler & PrimeTime
+    cat: tools
+    note: Synopsys synthesis plus timing and power analysis with SDF and VCD back-annotation.
+    items: [fir_filter]
   - id: aws
     label: AWS
     cat: tools

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" font-family="Helvetica, Arial, sans-serif" font-size="15">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="820" height="340" fill="#fff"/>
+
+  <!-- newest / oldest -->
+  <text x="90" y="30" text-anchor="middle" fill="#555" font-size="13">newest</text>
+  <text x="690" y="30" text-anchor="middle" fill="#555" font-size="13">oldest (64th)</text>
+  <line x1="130" y1="26" x2="640" y2="26" stroke="#999" stroke-dasharray="4 4" marker-end="url(#a)"/>
+  <text x="385" y="50" text-anchor="middle" fill="#555" font-size="13">each new sample pushes the others one slot to the right</text>
+
+  <!-- sample boxes -->
+  <g fill="#eeeefc" stroke="#5b5bd6" stroke-width="1.5">
+    <rect x="40" y="62" width="100" height="44" rx="4"/>
+    <rect x="160" y="62" width="100" height="44" rx="4"/>
+    <rect x="280" y="62" width="100" height="44" rx="4"/>
+    <rect x="400" y="62" width="100" height="44" rx="4"/>
+    <rect x="640" y="62" width="100" height="44" rx="4"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="90" y="90">x[n]</text>
+    <text x="210" y="90">x[n−1]</text>
+    <text x="330" y="90">x[n−2]</text>
+    <text x="450" y="90">x[n−3]</text>
+    <text x="570" y="90" font-size="22">…</text>
+    <text x="690" y="90">x[n−63]</text>
+  </g>
+
+  <!-- multipliers -->
+  <g stroke="#333" stroke-width="1.3">
+    <line x1="90" y1="106" x2="90" y2="140"/>
+    <line x1="210" y1="106" x2="210" y2="140"/>
+    <line x1="330" y1="106" x2="330" y2="140"/>
+    <line x1="450" y1="106" x2="450" y2="140"/>
+    <line x1="690" y1="106" x2="690" y2="140"/>
+  </g>
+  <g fill="#fff8d6" stroke="#b8960b" stroke-width="1.5">
+    <circle cx="90" cy="156" r="16"/>
+    <circle cx="210" cy="156" r="16"/>
+    <circle cx="330" cy="156" r="16"/>
+    <circle cx="450" cy="156" r="16"/>
+    <circle cx="690" cy="156" r="16"/>
+  </g>
+  <g text-anchor="middle" font-size="18">
+    <text x="90" y="162">×</text>
+    <text x="210" y="162">×</text>
+    <text x="330" y="162">×</text>
+    <text x="450" y="162">×</text>
+    <text x="690" y="162">×</text>
+  </g>
+  <g fill="#8a6d00" font-size="14">
+    <text x="112" y="161">b₀</text>
+    <text x="232" y="161">b₁</text>
+    <text x="352" y="161">b₂</text>
+    <text x="472" y="161">b₃</text>
+    <text x="712" y="161">b₆₃</text>
+  </g>
+
+  <!-- to the sum -->
+  <g stroke="#333" stroke-width="1.3" fill="none">
+    <line x1="90" y1="172" x2="372" y2="252" marker-end="url(#a)"/>
+    <line x1="210" y1="172" x2="378" y2="247" marker-end="url(#a)"/>
+    <line x1="330" y1="172" x2="385" y2="242" marker-end="url(#a)"/>
+    <line x1="450" y1="172" x2="397" y2="242" marker-end="url(#a)"/>
+    <line x1="690" y1="172" x2="410" y2="252" marker-end="url(#a)"/>
+  </g>
+  <circle cx="390" cy="268" r="24" fill="#e3f6e3" stroke="#3a9a3a" stroke-width="1.5"/>
+  <text x="390" y="276" text-anchor="middle" font-size="24">Σ</text>
+  <line x1="414" y1="268" x2="500" y2="268" stroke="#333" stroke-width="1.3" marker-end="url(#a)"/>
+  <text x="510" y="274" font-size="17">y[n]</text>
+
+  <text x="410" y="325" text-anchor="middle" fill="#555" font-size="13">64 multiplications and 64 additions for every single output, 100 million times per second</text>
+</svg>
