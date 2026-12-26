@@ -1587,230 +1587,97 @@ a:focus-visible {
 }
 
 /* ---------- About page ---------- */
-
-.about-page {
-  counter-reset: about-section;
-}
+/* Same look as the Reports page: accent headings and divided rows. */
 
 .post-content .about-section {
-  position: relative;
   display: flow-root;
-  margin: 0 0 1.75rem;
-  padding: 1.5rem 1.6rem 1.3rem;
-  background: var(--entry);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  counter-increment: about-section;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.post-content .about-section:hover {
-  border-color: var(--site-accent);
-  box-shadow: var(--site-shadow);
+  margin: 0 0 3rem;
 }
 
 .post-content .about-section > h2 {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  margin: 0 0 1.1rem;
-  color: var(--site-teal);
-  font-size: 1.35rem;
-}
-
-.post-content .about-section > h2::before {
-  content: counter(about-section, decimal-leading-zero);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.2rem;
-  height: 2.2rem;
-  border-radius: 50%;
-  background: var(--site-accent);
-  color: var(--theme);
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-.post-content .about-section > h2::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, var(--border), transparent);
-}
-
-/* Intro: accent bar, larger opening line */
-.post-content .about-intro {
-  border-left: 3px solid var(--site-accent);
-  counter-increment: none;
+  margin: 0 0 1.25rem;
+  color: var(--site-accent);
 }
 
 .post-content .about-intro > p:first-child {
   margin-top: 0;
-  color: var(--site-accent);
-  font-size: 1.3rem;
-  font-weight: 700;
-  line-height: 1.4;
 }
 
-.post-content .about-intro .about-inline-image img {
-  transform: rotate(2deg);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.post-content .about-intro:hover .about-inline-image img {
-  transform: rotate(0deg) scale(1.02);
-}
-
-/* Awards and activities: small cards */
-.post-content .about-awards ul,
-.post-content .about-activities ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.post-content .about-awards li,
-.post-content .about-activities li {
-  position: relative;
-  margin: 0;
-  padding: 0.75rem 0.9rem 0.75rem 2.9rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--theme);
-  font-size: 0.92rem;
-  line-height: 1.5;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.post-content .about-awards li:hover,
-.post-content .about-activities li:hover {
-  border-color: var(--site-accent);
-}
-
-.post-content .about-awards li::before,
-.post-content .about-activities li::before {
-  position: absolute;
-  top: 0.7rem;
-  left: 0.8rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  font-size: 0.8rem;
-}
-
-.post-content .about-awards li::before {
-  content: "★";
-  background: rgba(160, 97, 43, 0.14);
-  color: var(--group-analog-mixed-signal);
-}
-
-.post-content .about-activities li::before {
-  content: "◆";
-  background: rgba(61, 122, 90, 0.14);
-  color: var(--group-robotics-vision);
-}
-
-/* Courses: one card per semester */
-.post-content .about-semesters {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem;
-}
-
-.post-content .about-semester {
-  padding: 0.9rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--theme);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.post-content .about-semester:hover {
-  border-color: var(--site-accent);
-  box-shadow: var(--site-shadow);
-}
-
-.post-content .about-semester:first-child {
-  border-top: 3px solid var(--site-accent);
-}
-
-.post-content .about-semester h3 {
-  display: inline-block;
-  margin: 0 0 0.7rem;
-  padding: 0.15rem 0.7rem;
-  border-radius: 999px;
-  background: var(--site-accent-soft);
-  color: var(--site-accent);
-  font-size: 0.85rem;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
+.post-content .about-list,
 .post-content .about-semester ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.post-content .about-list {
+  border-top: 1px solid var(--border);
+}
+
+.post-content .about-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.15rem 1.5rem;
+  align-items: baseline;
+  margin: 0;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.5;
+}
+
+.about-item-title {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.about-item-meta,
+.about-item-date {
+  color: var(--secondary);
+  font-size: 1rem;
+}
+
+.about-item-date {
+  font-variant-numeric: tabular-nums;
+}
+
+.about-list .about-item-meta {
+  grid-column: 1 / -1;
+}
+
+/* Courses: one column per semester */
+.post-content .about-semesters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.post-content .about-semester h3 {
+  margin: 0;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.1rem;
+}
+
 .post-content .about-semester li {
   margin: 0;
-  padding: 0.4rem 0;
-  border-bottom: 1px dashed var(--border);
-  font-size: 0.86rem;
+  padding: 0.6rem 0 0;
+  font-size: 1rem;
   line-height: 1.45;
 }
 
-.post-content .about-semester li:last-child {
-  border-bottom: 0;
+.about-semester .about-item-meta {
+  display: block;
+  font-size: 0.9rem;
 }
 
-/* Useful links: pill buttons */
-.post-content .about-links p {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin: 0;
-}
-
-.post-content .about-links a {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.4rem 1rem;
-  border: 1px solid var(--site-accent);
-  border-radius: 999px;
-  box-shadow: none;
-  color: var(--site-accent);
-  font-weight: 700;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.post-content .about-links a:hover {
-  background: var(--site-accent);
-  color: var(--theme);
-  transform: translateY(-2px);
-}
-
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 720px) {
   .post-content .about-semesters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 }
 
 @media screen and (max-width: 650px) {
-  .post-content .about-awards ul,
-  .post-content .about-activities ul,
-  .post-content .about-semesters {
+  .post-content .about-list li {
     grid-template-columns: 1fr;
-  }
-
-  .post-content .about-section {
-    padding: 1.2rem 1.1rem;
   }
 }
